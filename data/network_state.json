@@ -1,0 +1,25 @@
+{
+  "switches": [
+    {"id": "s1", "layer": "core"},
+    {"id": "s2", "layer": "core"},
+    {"id": "s3", "layer": "distribution"},
+    {"id": "s4", "layer": "distribution"},
+    {"id": "s5", "layer": "access"},
+    {"id": "s6", "layer": "access"}
+  ],
+  "links": [
+    {"src": "s1", "dst": "s2", "state": "up", "util": 0.10},
+    {"src": "s1", "dst": "s3", "state": "up", "util": 0.65},
+    {"src": "s1", "dst": "s4", "state": "up", "util": 0.20},
+    {"src": "s2", "dst": "s3", "state": "up", "util": 0.05},
+    {"src": "s2", "dst": "s4", "state": "down", "util": 0.00},
+    {"src": "s3", "dst": "s5", "state": "up", "util": 0.40},
+    {"src": "s4", "dst": "s5", "state": "up", "util": 0.15},
+    {"src": "s3", "dst": "s6", "state": "up", "util": 0.30},
+    {"src": "s4", "dst": "s6", "state": "up", "util": 0.25}
+  ],
+  "flows": [
+    {"id": 1, "src_host": "h1", "dst_host": "srv1", "path": ["s5", "s3", "s1"], "policy": "hop"},
+    {"id": 2, "src_host": "h2", "dst_host": "srv2", "path": ["s6", "s4", "s1"], "policy": "hop"}
+  ]
+}
