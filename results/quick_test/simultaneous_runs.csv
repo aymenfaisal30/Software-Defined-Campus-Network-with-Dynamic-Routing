@@ -1,0 +1,4 @@
+policy,flows,rep,throughput_mbps
+hop,4,1,15.919413981598023
+ecmp,4,1,25.331492023566167
+load,4,1,36.64205961806617
