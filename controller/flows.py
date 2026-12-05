@@ -80,6 +80,16 @@ class TopologyView(object):
     def is_up(self, a, b):
         return frozenset((a, b)) not in self._down
 
+    def has_link(self, a, b):
+        return (a, b) in self._port
+
+    def link_of_port(self, sw, port):
+        """Neighbour switch behind this port (None for host-facing ports)."""
+        for (a, b), p in self._port.items():
+            if a == sw and p == port:
+                return b
+        return None
+
     # --- lookups
     def port(self, a, b):
         """Port on switch a that leads to switch b (None if no link / down)."""
@@ -154,13 +164,16 @@ class FlowInstaller(object):
         self.by_cookie = {}            # cookie  -> Flow
         self.by_key = {}               # 5-tuple (either direction) -> (Flow, is_forward)
         self._counter = 0
+        self.events = []               # controller timeline (used for T3)
         self.stats = {"packet_in": 0, "packet_out": 0,
                       "flow_mod": 0, "flow_removed": 0}
 
     # --- small helpers
     def log(self, event, **kw):
+        now = time.time()
         extra = " ".join("%s=%s" % (k, v) for k, v in kw.items())
-        self._log_fn("t=%.3f %s %s" % (time.time(), event, extra))
+        self.events.append(dict(kw, t=now, event=event))
+        self._log_fn("t=%.3f %s %s" % (now, event, extra))
 
     def alloc_id(self):
         """Ids and cookies come from one counter, so they never collide."""
@@ -326,6 +339,90 @@ class FlowInstaller(object):
         self.flows.pop(flow.id, None)
         self.log("FLOW_REMOVED", id=flow.id, reason=reason)
 
+    # --- F7: link-failure recovery
+    @staticmethod
+    def _uses_link(flow, a, b):
+        pair = {a, b}
+        return any({flow.path[i], flow.path[i + 1]} == pair
+                   for i in range(len(flow.path) - 1))
+
+    def _build_hops(self, path, src_port, dst_port):
+        """Output port per switch, both directions. (None, None) if a link is down."""
+        fwd_out, rev_out = {}, {}
+        for i, sw in enumerate(path):
+            fwd_out[sw] = dst_port if i == len(path) - 1 else self.view.port(sw, path[i + 1])
+            rev_out[sw] = src_port if i == 0 else self.view.port(sw, path[i - 1])
+        if None in fwd_out.values() or None in rev_out.values():
+            return None, None
+        return fwd_out, rev_out
+
+    def handle_port_status(self, ev):
+        """Port-Status from a switch: an inter-switch port going down = link down."""
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        if msg.reason != ofp.OFPPR_MODIFY:
+            return
+        sw = "s%d" % dp.id
+        nb = self.view.link_of_port(sw, msg.desc.port_no)
+        if nb is None:                 # host-facing port: not a link
+            return
+        down = bool(msg.desc.state & ofp.OFPPS_LINK_DOWN) or \
+            bool(msg.desc.config & ofp.OFPPC_PORT_DOWN)
+        self.log("PORT_STATUS", sw=sw, port=msg.desc.port_no, down=down)
+        if down:
+            self.link_down(sw, nb)
+        # F8-HOOK: link-up handling is added in the restoration step
+
+    def link_down(self, a, b, source="port-status"):
+        """Remove the link from the graph and repair every flow that used it."""
+        if not self.view.has_link(a, b) or not self.view.is_up(a, b):
+            return                     # unknown link, or the other end already reported it
+        t0 = time.time()
+        self.view.set_link_state(a, b, False)
+        self.log("LINK_DOWN", link="%s-%s" % (a, b), source=source)
+        affected = [f for f in list(self.flows.values()) if self._uses_link(f, a, b)]
+        for flow in affected:
+            self._recover(flow)
+        self.log("RECOVERY_DONE", link="%s-%s" % (a, b), flows=len(affected),
+                 ms=int((time.time() - t0) * 1000))
+
+    def _recover(self, flow):
+        """Make-before-break: new path with a fresh cookie, then delete the old rules."""
+        src_h, dst_h = self.view.host(flow.key[0]), self.view.host(flow.key[1])
+        path = self.path_fn(src_h[2], dst_h[2], flow.key)
+        fwd_out = rev_out = None
+        if path:
+            fwd_out, rev_out = self._build_hops(path, src_h[3], dst_h[3])
+        if not path or fwd_out is None:
+            self.log("FLOW_NO_PATH", id=flow.id)
+            self.remove_flow(flow, "no path after link failure")
+            return
+        self.log("PATH_RECOMPUTED", id=flow.id, new="-".join(path))
+
+        old_cookie, old_path = flow.cookie, list(flow.path)
+        new_cookie = self.alloc_id()
+        rev_key = flow.rev_key
+        for sw in reversed(path):      # egress -> ingress: one-step switch-over
+            sw_dp = self.dps.get(sw)
+            if sw_dp is None:
+                continue
+            self._add_rule(sw_dp, flow.key, fwd_out[sw], new_cookie)
+            self._add_rule(sw_dp, rev_key, rev_out[sw], new_cookie)
+        self.log("RULES_INSTALLED", id=flow.id, cookie=new_cookie)
+
+        self.by_cookie.pop(old_cookie, None)
+        flow.cookie, flow.path = new_cookie, path
+        flow.fwd_out, flow.rev_out = fwd_out, rev_out
+        self.by_cookie[new_cookie] = flow
+
+        for sw in old_path:            # rules overwritten above carry the new cookie and stay
+            sw_dp = self.dps.get(sw)
+            if sw_dp is not None:
+                self.delete_cookie(sw_dp, old_cookie)
+        self.log("FLOW_REROUTED", id=flow.id, old="-".join(old_path),
+                 new="-".join(path))
+
     # --- for F9 (same format as data/sample/network_state.json "flows")
     def export_flows(self):
         return [{"id": f.id,
@@ -374,6 +471,10 @@ class FlowApp(app_manager.RyuApp):
             self._temp_arp(msg, pkt, a)      # TEMP stand-in for F3 (Minahil)
             return
         self.installer.handle_packet_in(ev)
+
+    @set_ev_cls(ofp_event.EventOFPPortStatus, MAIN_DISPATCHER)
+    def _port_status(self, ev):
+        self.installer.handle_port_status(ev)
 
     @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
     def _flow_removed(self, ev):
