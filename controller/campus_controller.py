@@ -1,5 +1,7 @@
 
 import os
+import json
+from os_ken.lib import hub
 import time
 
 from os_ken.controller import ofp_event
@@ -127,6 +129,7 @@ class CampusController(discovery.Discovery):
         )
 
         self.load_policy.start()
+        self.state_thread = hub.spawn(self.export_state_loop)
 
         self.logger.info(
             "INTEGRATED CONTROLLER STARTED | Policy=%s",
@@ -441,3 +444,68 @@ class CampusController(discovery.Discovery):
                 flows=len(affected),
                 ms=int((time.time() - t0) * 1000)
             )
+
+
+    # ==========================================
+    # LIVE STATE EXPORT FOR API AND EXPERIMENTS
+    # ==========================================
+
+    def export_state_loop(self):
+
+        filename = os.environ.get(
+            "SDN_STATE_FILE",
+            "/tmp/sdn_state.json"
+        )
+
+        while True:
+
+            try:
+
+                with self.lock:
+
+                    switches = [
+                        {"id": f"s{dpid}"}
+                        for dpid in sorted(self.datapaths)
+                    ]
+
+                    flows = [
+                        {
+                            "id": f.id,
+                            "src_host": self.view.host_name(f.key[0]),
+                            "dst_host": self.view.host_name(f.key[1]),
+                            "src_ip": f.key[0],
+                            "dst_ip": f.key[1],
+                            "proto": f.key[2],
+                            "src_port": f.key[3],
+                            "dst_port": f.key[4],
+                            "path": list(f.path),
+                            "policy": self.policy
+                        }
+                        for f in self.installer.flows.values()
+                    ]
+
+                    state = {
+                        "timestamp": time.time(),
+                        "policy": self.policy,
+                        "switches": switches,
+                        "links": self.load_policy.export_utilization(),
+                        "hosts": dict(self.hosts),
+                        "flows": flows,
+                        "events": list(self.installer.events),
+                        "stats": dict(self.installer.stats)
+                    }
+
+                temporary = filename + ".tmp"
+
+                with open(temporary, "w") as fh:
+                    json.dump(state, fh, indent=2)
+
+                os.replace(temporary, filename)
+
+            except Exception:
+
+                self.logger.exception(
+                    "State export failed"
+                )
+
+            hub.sleep(0.5)
