@@ -1,5 +1,7 @@
 
-from os_ken.base import app_manager
+import time
+import ipaddress
+
 from os_ken.controller import ofp_event
 from os_ken.controller.handler import (
     CONFIG_DISPATCHER,
@@ -7,41 +9,35 @@ from os_ken.controller.handler import (
     DEAD_DISPATCHER,
     set_ev_cls
 )
-from os_ken.ofproto import ofproto_v1_3
-from os_ken.lib.packet import packet
-from os_ken.lib.packet import ethernet
-from os_ken.lib.packet import lldp
-from os_ken.lib.packet import ether_types
-from os_ken.lib import hub
+from os_ken.lib.packet import (
+    packet,
+    ethernet,
+    arp,
+    ipv4,
+    ether_types,
+    lldp
+)
 
-import struct
-import time
-import threading
+from controller import discovery_f2
 
 
-class Discovery(app_manager.OSKenApp):
+class Discovery(discovery_f2.Discovery):
 
-    OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
-
-    PROBE_INTERVAL = 2
-    LINK_TIMEOUT = 6
+    STABILIZATION_TIME = 2
 
     def __init__(self, *args, **kwargs):
+
+        self.hosts = {}
+        self.inter_switch_ports = set()
+        self.last_topology_change = time.monotonic()
+        self.host_learning_ready = False
+
         super().__init__(*args, **kwargs)
 
-        self.datapaths = {}
-        self.graph = {}
-        self.link_ports = {}
-        self.last_seen = {}
-        self.link_endpoints = {}
-        self.lock = threading.RLock()
-
-        self.logger.info("Discovery module started")
-
-        self.probe_thread = hub.spawn(self.probe_loop)
+        self.logger.info("F3 host tracking enabled")
 
     # ==========================================
-    # F2: SWITCH REGISTRATION
+    # F3: SWITCH REGISTRATION
     # ==========================================
 
     @set_ev_cls(
@@ -50,43 +46,24 @@ class Discovery(app_manager.OSKenApp):
     )
     def switch_state_handler(self, ev):
 
-        dp = ev.datapath
-        dpid = dp.id
-        switch_name = f"s{dpid}"
-
         with self.lock:
 
-            if ev.state == MAIN_DISPATCHER:
+            super().switch_state_handler(ev)
 
-                self.datapaths[dpid] = dp
-                self.graph.setdefault(switch_name, {})
+            self.last_topology_change = time.monotonic()
+            self.host_learning_ready = False
 
-                self.logger.info(
-                    "Switch connected: %s", switch_name
-                )
+            if ev.state == DEAD_DISPATCHER:
 
-            elif ev.state == DEAD_DISPATCHER:
+                sw = f"s{ev.datapath.id}"
 
-                if self.datapaths.get(dpid) is not dp:
-                    return
+                for ip, host in list(self.hosts.items()):
 
-                self.datapaths.pop(dpid, None)
-
-                for src, dst in list(self.link_ports):
-                    if switch_name in (src, dst):
-                        self.remove_link(
-                            src, dst, "Switch disconnected"
-                        )
-
-                self.graph.pop(switch_name, None)
-
-                self.logger.info(
-                    "Switch disconnected: %s",
-                    switch_name
-                )
+                    if host[2] == sw:
+                        self.hosts.pop(ip, None)
 
     # ==========================================
-    # F2: LLDP FLOW RULE
+    # F3: TABLE-MISS RULE
     # ==========================================
 
     @set_ev_cls(
@@ -95,13 +72,11 @@ class Discovery(app_manager.OSKenApp):
     )
     def switch_features_handler(self, ev):
 
+        super().switch_features_handler(ev)
+
         dp = ev.msg.datapath
         ofp = dp.ofproto
         parser = dp.ofproto_parser
-
-        match = parser.OFPMatch(
-            eth_type=ether_types.ETH_TYPE_LLDP
-        )
 
         actions = [
             parser.OFPActionOutput(
@@ -120,122 +95,306 @@ class Discovery(app_manager.OSKenApp):
         dp.send_msg(
             parser.OFPFlowMod(
                 datapath=dp,
-                priority=100,
-                match=match,
+                priority=0,
+                match=parser.OFPMatch(),
                 instructions=instructions
             )
         )
 
     # ==========================================
-    # F2: LLDP PACKET GENERATION
+    # F3: TOPOLOGY STABILIZATION
     # ==========================================
 
-    def create_lldp_packet(self, dpid, port_no, src_mac):
+    def topology_is_stable(self):
 
-        pkt = packet.Packet()
-
-        pkt.add_protocol(
-            ethernet.ethernet(
-                dst="01:80:c2:00:00:0e",
-                src=src_mac,
-                ethertype=ether_types.ETH_TYPE_LLDP
-            )
+        elapsed = (
+            time.monotonic()
+            - self.last_topology_change
         )
 
-        pkt.add_protocol(
-            lldp.lldp([
-                lldp.ChassisID(
-                    subtype=lldp.ChassisID.SUB_LOCALLY_ASSIGNED,
-                    chassis_id=str(dpid).encode()
-                ),
-
-                lldp.PortID(
-                    subtype=lldp.PortID.SUB_PORT_COMPONENT,
-                    port_id=struct.pack("!I", port_no)
-                ),
-
-                lldp.TTL(ttl=6),
-
-                lldp.End()
-            ])
-        )
-
-        pkt.serialize()
-
-        return pkt.data
-
-    # ==========================================
-    # F2: CHECK PORT STATE
-    # ==========================================
-
-    def port_is_up(self, dp, port):
-
-        ofp = dp.ofproto
-
-        if port.port_no >= ofp.OFPP_MAX:
+        if elapsed < self.STABILIZATION_TIME:
             return False
 
-        if port.state & ofp.OFPPS_LINK_DOWN:
+        if len(self.datapaths) != 6:
             return False
 
-        if port.config & ofp.OFPPC_PORT_DOWN:
-            return False
+        # Require all campus links at initial startup.
+        if not self.host_learning_ready:
+            if len(self.link_ports) != 18:
+                return False
+
+            self.host_learning_ready = True
 
         return True
 
     # ==========================================
-    # F2: SEND LLDP PROBE
+    # F3: HOST-FACING PORT IDENTIFICATION
     # ==========================================
 
-    def send_lldp(self, dp, port):
+    def is_host_port(self, dp, port_no):
+
+        sw = f"s{dp.id}"
+        port = dp.ports.get(port_no)
+
+        if port is None:
+            return False
+
+        if not self.port_is_up(dp, port):
+            return False
+
+        if (sw, port_no) in self.inter_switch_ports:
+            return False
+
+        return True
+
+    def get_host_ports(self):
+
+        result = []
+
+        for dp in list(self.datapaths.values()):
+
+            for port in list(dp.ports.values()):
+
+                if self.is_host_port(dp, port.port_no):
+
+                    result.append(
+                        (dp, port.port_no)
+                    )
+
+        return result
+
+    # ==========================================
+    # F3: HOST NAME
+    # ==========================================
+
+    def host_name(self, ip):
+
+        names = {
+            "10.0.0.1": "h1",
+            "10.0.0.2": "h2",
+            "10.0.0.3": "h3",
+            "10.0.0.4": "h4",
+            "10.0.0.5": "srv1",
+            "10.0.0.6": "srv2"
+        }
+
+        return names.get(ip, ip)
+
+    # ==========================================
+    # F3: DYNAMIC HOST LEARNING
+    # ==========================================
+
+    def learn_host(self, ip, mac, dp, port_no):
+
+        try:
+            address = ipaddress.IPv4Address(ip)
+
+            if address not in ipaddress.IPv4Network(
+                "10.0.0.0/24"
+            ):
+                return
+
+            if address in (
+                ipaddress.IPv4Address("10.0.0.0"),
+                ipaddress.IPv4Address("10.0.0.255")
+            ):
+                return
+
+        except ValueError:
+            return
+
+        if not self.topology_is_stable():
+            return
+
+        if not self.is_host_port(dp, port_no):
+            return
+
+        sw = f"s{dp.id}"
+
+        record = (
+            self.host_name(ip),
+            mac,
+            sw,
+            port_no
+        )
+
+        old_record = self.hosts.get(ip)
+
+        self.hosts[ip] = record
+
+        if old_record != record:
+
+            self.logger.info(
+                "HOST LEARNED: %s | IP=%s | MAC=%s | "
+                "Switch=%s | Port=%s",
+                record[0],
+                ip,
+                mac,
+                sw,
+                port_no
+            )
+
+            self.logger.info(
+                "Current hosts: %s",
+                self.hosts
+            )
+
+    # ==========================================
+    # F3: PACKET-OUT HELPER
+    # ==========================================
+
+    def send_packet(self, dp, port_no, data):
 
         ofp = dp.ofproto
         parser = dp.ofproto_parser
-
-        data = self.create_lldp_packet(
-            dp.id,
-            port.port_no,
-            port.hw_addr
-        )
-
-        actions = [
-            parser.OFPActionOutput(port.port_no)
-        ]
 
         dp.send_msg(
             parser.OFPPacketOut(
                 datapath=dp,
                 buffer_id=ofp.OFP_NO_BUFFER,
                 in_port=ofp.OFPP_CONTROLLER,
-                actions=actions,
+                actions=[
+                    parser.OFPActionOutput(port_no)
+                ],
                 data=data
             )
         )
 
     # ==========================================
-    # F2: PERIODIC PROBE TRANSMISSION
+    # F3: PROXY ARP
     # ==========================================
 
-    def probe_loop(self):
+    def send_arp_reply(self, dp, port_no, request):
 
-        while self.is_active:
+        target = self.hosts.get(request.dst_ip)
 
-            with self.lock:
-                datapaths = list(self.datapaths.values())
+        if target is None:
+            return False
 
-            for dp in datapaths:
+        target_mac = target[1]
 
-                for port in list(dp.ports.values()):
+        reply = packet.Packet()
 
-                    if self.port_is_up(dp, port):
-                        self.send_lldp(dp, port)
+        reply.add_protocol(
+            ethernet.ethernet(
+                dst=request.src_mac,
+                src=target_mac,
+                ethertype=ether_types.ETH_TYPE_ARP
+            )
+        )
 
-            self.check_link_timeouts()
+        reply.add_protocol(
+            arp.arp(
+                opcode=arp.ARP_REPLY,
+                src_mac=target_mac,
+                src_ip=request.dst_ip,
+                dst_mac=request.src_mac,
+                dst_ip=request.src_ip
+            )
+        )
 
-            hub.sleep(self.PROBE_INTERVAL)
+        reply.serialize()
+
+        self.send_packet(
+            dp,
+            port_no,
+            reply.data
+        )
+
+        self.logger.info(
+            "PROXY ARP: %s requested %s",
+            request.src_ip,
+            request.dst_ip
+        )
+
+        return True
 
     # ==========================================
-    # F2: RECEIVE LLDP AND DISCOVER LINKS
+    # F3: CONTROLLED ARP FORWARDING
+    # ==========================================
+
+    def forward_unknown_arp(self, msg):
+
+        incoming_dp = msg.datapath
+        incoming_port = msg.match["in_port"]
+
+        for dp, port_no in self.get_host_ports():
+
+            if (
+                dp.id == incoming_dp.id
+                and port_no == incoming_port
+            ):
+                continue
+
+            self.send_packet(
+                dp,
+                port_no,
+                msg.data
+            )
+
+        self.logger.info(
+            "Unknown ARP forwarded to host-facing ports"
+        )
+
+    # ==========================================
+    # F3: ARP HANDLER
+    # ==========================================
+
+    def handle_arp(self, msg, a):
+
+        dp = msg.datapath
+        port_no = msg.match["in_port"]
+
+        if not self.topology_is_stable():
+            return
+
+        if not self.is_host_port(dp, port_no):
+            return
+
+        self.learn_host(
+            a.src_ip,
+            a.src_mac,
+            dp,
+            port_no
+        )
+
+        if a.opcode == arp.ARP_REQUEST:
+
+            answered = self.send_arp_reply(
+                dp,
+                port_no,
+                a
+            )
+
+            if not answered:
+                self.forward_unknown_arp(msg)
+
+        elif a.opcode == arp.ARP_REPLY:
+
+            destination = self.hosts.get(a.dst_ip)
+
+            if destination is None:
+                return
+
+            dst_switch = destination[2]
+            dst_port = destination[3]
+
+            dst_dp = self.datapaths.get(
+                int(dst_switch[1:])
+            )
+
+            if dst_dp is not None:
+
+                if self.is_host_port(dst_dp, dst_port):
+
+                    self.send_packet(
+                        dst_dp,
+                        dst_port,
+                        msg.data
+                    )
+
+    # ==========================================
+    # F2 + F3: PACKET-IN HANDLER
     # ==========================================
 
     @set_ev_cls(
@@ -246,157 +405,101 @@ class Discovery(app_manager.OSKenApp):
 
         msg = ev.msg
         dp = msg.datapath
+        port_no = msg.match["in_port"]
 
         pkt = packet.Packet(msg.data)
-        lldp_data = pkt.get_protocol(lldp.lldp)
-
-        if lldp_data is None:
-            return
-
-        try:
-
-            src_dpid = int(
-                lldp_data.tlvs[0].chassis_id.decode()
-            )
-
-            src_port = struct.unpack(
-                "!I",
-                lldp_data.tlvs[1].port_id
-            )[0]
-
-        except (
-            ValueError,
-            AttributeError,
-            IndexError,
-            struct.error
-        ):
-            return
-
-        dst_dpid = dp.id
-        dst_port = msg.match["in_port"]
-
-        if src_dpid == dst_dpid:
-            return
 
         with self.lock:
 
-            src_dp = self.datapaths.get(src_dpid)
+            # LLDP discovery
+            if pkt.get_protocol(lldp.lldp) is not None:
 
-            if src_dp is None:
+                previous = dict(self.link_endpoints)
+
+                super().packet_in_handler(ev)
+
+                for link, endpoints in self.link_endpoints.items():
+
+                    src, dst = link
+                    src_port, dst_port = endpoints
+
+                    self.inter_switch_ports.add(
+                        (src, src_port)
+                    )
+
+                    self.inter_switch_ports.add(
+                        (dst, dst_port)
+                    )
+
+                if previous != self.link_endpoints:
+
+                    self.last_topology_change = (
+                        time.monotonic()
+                    )
+
                 return
 
-            if self.datapaths.get(dst_dpid) is not dp:
+            # Host learning starts after stabilization
+            if not self.topology_is_stable():
                 return
 
-            source_port = src_dp.ports.get(src_port)
-            destination_port = dp.ports.get(dst_port)
-
-            if source_port is None or destination_port is None:
+            if not self.is_host_port(dp, port_no):
                 return
 
-            if not self.port_is_up(src_dp, source_port):
-                return
-
-            if not self.port_is_up(dp, destination_port):
-                return
-
-            src_sw = f"s{src_dpid}"
-            dst_sw = f"s{dst_dpid}"
-
-            link = (src_sw, dst_sw)
-
-            new_link = link not in self.link_ports
-
-            self.graph.setdefault(src_sw, {})
-            self.graph.setdefault(dst_sw, {})
-
-            self.graph[src_sw][dst_sw] = 1
-
-            self.link_ports[link] = src_port
-
-            self.link_endpoints[link] = (
-                src_port, dst_port
+            eth = pkt.get_protocol(
+                ethernet.ethernet
             )
 
-            self.last_seen[link] = time.monotonic()
+            if eth is None:
+                return
 
-            if new_link:
+            # ARP packets
+            a = pkt.get_protocol(arp.arp)
 
-                self.logger.info(
-                    "Link discovered: %s:%s -> %s:%s",
-                    src_sw,
-                    src_port,
-                    dst_sw,
-                    dst_port
-                )
+            if a is not None:
 
-                self.logger.info(
-                    "Current topology: %s", self.graph
+                self.handle_arp(msg, a)
+
+                return
+
+            # IPv4 host learning
+            ip4 = pkt.get_protocol(ipv4.ipv4)
+
+            if ip4 is not None:
+
+                self.learn_host(
+                    ip4.src,
+                    eth.src,
+                    dp,
+                    port_no
                 )
 
     # ==========================================
-    # F2: REMOVE FAILED LINK
+    # F2 + F3: LINK REMOVAL
     # ==========================================
 
     def remove_link(self, src, dst, reason):
 
         with self.lock:
 
-            removed = False
+            existed = (
+                (src, dst) in self.link_ports
+                or (dst, src) in self.link_ports
+            )
 
-            # Remove both directions of the physical link
-            for a, b in [(src, dst), (dst, src)]:
+            super().remove_link(src, dst, reason)
 
-                if (a, b) in self.link_ports:
-                    removed = True
+            if existed:
 
-                self.link_ports.pop((a, b), None)
-                self.link_endpoints.pop((a, b), None)
-                self.last_seen.pop((a, b), None)
-
-                if a in self.graph:
-                    self.graph[a].pop(b, None)
-
-            if removed:
-
-                self.logger.info(
-                    "LINK DOWN: %s <-> %s | Reason: %s",
-                    src,
-                    dst,
-                    reason
+                self.last_topology_change = (
+                    time.monotonic()
                 )
 
-                self.logger.info(
-                    "Current topology: %s", self.graph
-                )
+            # Previously discovered inter-switch ports
+            # remain classified as inter-switch ports.
 
     # ==========================================
-    # F2: LLDP TIMEOUT DETECTION
-    # ==========================================
-
-    def check_link_timeouts(self):
-
-        now = time.monotonic()
-
-        with self.lock:
-
-            for link, last_time in list(self.last_seen.items()):
-
-                if link not in self.last_seen:
-                    continue
-
-                if now - last_time >= self.LINK_TIMEOUT:
-
-                    src, dst = link
-
-                    self.remove_link(
-                        src,
-                        dst,
-                        "LLDP timeout"
-                    )
-
-    # ==========================================
-    # F2: PORT STATUS / FAILURE DETECTION
+    # F3: REMOVE HOSTS ON FAILED PORTS
     # ==========================================
 
     @set_ev_cls(
@@ -405,59 +508,31 @@ class Discovery(app_manager.OSKenApp):
     )
     def port_status_handler(self, ev):
 
-        msg = ev.msg
-        dp = msg.datapath
-        ofp = dp.ofproto
-
-        port = msg.desc
-        port_no = port.port_no
-
-        switch_name = f"s{dp.id}"
-
-        port_down = (
-            msg.reason == ofp.OFPPR_DELETE
-            or bool(port.state & ofp.OFPPS_LINK_DOWN)
-            or bool(port.config & ofp.OFPPC_PORT_DOWN)
-        )
-
         with self.lock:
 
-            if port_down:
+            super().port_status_handler(ev)
 
-                self.logger.info(
-                    "Port down: %s:%s",
-                    switch_name,
-                    port_no
-                )
+            msg = ev.msg
+            dp = msg.datapath
+            sw = f"s{dp.id}"
 
-                for link, endpoints in list(
-                    self.link_endpoints.items()
-                ):
+            port = msg.desc
 
-                    src, dst = link
-                    src_port, dst_port = endpoints
+            if (
+                msg.reason == dp.ofproto.OFPPR_DELETE
+                or not self.port_is_up(dp, port)
+            ):
 
-                    affected = (
-                        (src == switch_name and
-                         src_port == port_no)
-                        or
-                        (dst == switch_name and
-                         dst_port == port_no)
-                    )
+                for ip, host in list(self.hosts.items()):
 
-                    if affected:
+                    if (
+                        host[2] == sw
+                        and host[3] == port.port_no
+                    ):
 
-                        self.remove_link(
-                            src,
-                            dst,
-                            "Port-Status event"
+                        self.hosts.pop(ip, None)
+
+                        self.logger.info(
+                            "HOST REMOVED: %s",
+                            ip
                         )
-
-            else:
-
-                self.logger.info(
-                    "Port operational: %s:%s "
-                    "- awaiting LLDP confirmation",
-                    switch_name,
-                    port_no
-                )
