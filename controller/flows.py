@@ -20,10 +20,13 @@ Plug-in points for the team:
     installer.view.set_link_state()  discovery tells us a link went down / up
     installer.view.hosts             host table: ip -> (name, mac, switch, port)
 """
+import json
+import os
 import time
 from collections import deque
 
 from ryu.base import app_manager
+from ryu.lib import hub
 from ryu.controller import ofp_event
 from ryu.controller.handler import (CONFIG_DISPATCHER, MAIN_DISPATCHER,
                                     DEAD_DISPATCHER, set_ev_cls)
@@ -452,6 +455,28 @@ class FlowApp(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.installer = FlowInstaller(log=self.logger.info)
+        hub.spawn(self._dump_state)
+
+    def _dump_state(self):
+        """Write controller state to a JSON file every 0.5 s (read by tools/harness.py)."""
+        path = os.environ.get("SDN_STATE_FILE", "/tmp/sdn_state.json")
+        while True:
+            try:
+                inst = self.installer
+                flows = [{"id": f.id,
+                          "src_host": inst.view.host_name(f.key[0]),
+                          "dst_host": inst.view.host_name(f.key[1]),
+                          "proto": f.key[2], "sport": f.key[3], "dport": f.key[4],
+                          "path": list(f.path), "policy": inst.policy}
+                         for f in list(inst.flows.values())]
+                tmp = path + ".tmp"
+                with open(tmp, "w") as fh:
+                    json.dump({"flows": flows, "events": list(inst.events),
+                               "stats": dict(inst.stats)}, fh)
+                os.replace(tmp, path)
+            except Exception as exc:
+                self.logger.warning("state dump failed: %s", exc)
+            hub.sleep(0.5)
 
     @set_ev_cls(ofp_event.EventOFPStateChange, [MAIN_DISPATCHER, DEAD_DISPATCHER])
     def _state_change(self, ev):
