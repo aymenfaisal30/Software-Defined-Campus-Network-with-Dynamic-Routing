@@ -372,7 +372,8 @@ class FlowInstaller(object):
         self.log("PORT_STATUS", sw=sw, port=msg.desc.port_no, down=down)
         if down:
             self.link_down(sw, nb)
-        # F8-HOOK: link-up handling is added in the restoration step
+        else:
+            self.link_up(sw, nb)
 
     def link_down(self, a, b, source="port-status"):
         """Remove the link from the graph and repair every flow that used it."""
@@ -386,6 +387,16 @@ class FlowInstaller(object):
             self._recover(flow)
         self.log("RECOVERY_DONE", link="%s-%s" % (a, b), flows=len(affected),
                  ms=int((time.time() - t0) * 1000))
+
+    def link_up(self, a, b, source="port-status"):
+        """F8: re-add a restored link. New flows may use it; existing flows stay put."""
+        if not self.view.has_link(a, b) or self.view.is_up(a, b):
+            return                     # unknown link, or the other end already reported it
+        self.view.set_link_state(a, b, True)
+        self.log("LINK_UP", link="%s-%s" % (a, b), source=source)
+        self.log("LINK_RESTORED", link="%s-%s" % (a, b),
+                 flows_kept=len(self.flows),
+                 note="existing flows keep their current paths")
 
     def _recover(self, flow):
         """Make-before-break: new path with a fresh cookie, then delete the old rules."""
