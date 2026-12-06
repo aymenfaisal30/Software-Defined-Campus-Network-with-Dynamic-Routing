@@ -18,6 +18,7 @@ Output in results/<policy>/ :
 """
 import argparse
 import csv
+import math
 import os
 import subprocess
 import sys
@@ -55,7 +56,8 @@ def read_probe(path):
 def probe_flow(h, sport):
     hits = [f for f in h.flows()
             if f["src_host"] == CLIENT and f["dst_host"] == SERVER
-            and f.get("proto") == 17 and f.get("sport") == sport]
+            and f.get("proto") == 17
+            and f.get("src_port", f.get("sport")) == sport]
     return hits[-1] if hits else None
 
 
@@ -79,7 +81,8 @@ def analyse(h, rep, t0, t_fail, link, probe_csv, tcp_json):
 
     # controller timeline: Port-Status receipt -> recovery finished
     evs = h.controller_events(t_fail - 0.5)
-    ps = next((e for e in evs if e["event"] == "PORT_STATUS" and e.get("down")), None)
+    ps = next((e for e in evs if e["event"] in ("PORT_STATUS", "LINK_DOWN")
+               and e.get("down", True)), None)
     if ps:
         row["detect_ms"] = round((ps["t"] - t_fail) * 1000, 1)
         done = next((e for e in evs if e["event"] == "RECOVERY_DONE"
@@ -98,6 +101,14 @@ def analyse(h, rep, t0, t_fail, link, probe_csv, tcp_json):
                 row["tcp_recovery_s"] = round(end - fail_rel, 1)
                 break
     return row, intervals
+
+
+def bin_1s(intervals):
+    """Average the 0.5 s iperf samples into 1 s bins (iperf3 timing jitters on a 1-CPU VM)."""
+    bins = {}
+    for t, m in intervals:
+        bins.setdefault(int(math.ceil(round(t, 1) - 1e-9)), []).append(m)
+    return [(k, sum(v) / len(v)) for k, v in sorted(bins.items())]
 
 
 def run_rep(h, rep):
@@ -168,8 +179,10 @@ def main():
             row, intervals = run_rep(h, rep)
             details.append(row)
             if rep == 1:
-                h.write_csv("timeseries.csv", ["time_s", "throughput_mbps"],
+                h.write_csv("timeseries_raw.csv", ["time_s", "throughput_mbps"],
                             [(round(t, 2), round(m, 3)) for t, m in intervals])
+                h.write_csv("timeseries.csv", ["time_s", "throughput_mbps"],
+                            [(t, round(m, 3)) for t, m in bin_1s(intervals)])
             h.write_csv("recovery.csv", ["rep", "recovery_ms"],
                         [(r["rep"], r["recovery_ms"]) for r in details
                          if r["recovery_ms"] is not None])
@@ -180,6 +193,7 @@ def main():
                      row["controller_ms"], row["tcp_recovery_s"]))
             time.sleep(3)
     finally:
+        h.write_csv("marks.csv", ["t", "name"], h.marks)
         h.stop()
     print("results written to", h.results_dir)
 

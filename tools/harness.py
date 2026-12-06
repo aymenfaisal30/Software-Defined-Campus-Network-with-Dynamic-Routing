@@ -32,6 +32,9 @@ def _user_home():
 
 RYU_MANAGER = os.environ.get(
     "RYU_MANAGER", os.path.join(_user_home(), "ryu-venv", "bin", "ryu-manager"))
+# Python that has os_ken installed (the venv), used to start the controller
+RYU_PYTHON = os.environ.get(
+    "RYU_PYTHON", os.path.join(os.path.dirname(RYU_MANAGER), "python"))
 
 
 class Harness(object):
@@ -81,7 +84,7 @@ class Harness(object):
 
         with open(logfile, "w") as fh:
             self.ctrl = subprocess.Popen(
-                [sys.executable, "-c", command],
+                [RYU_PYTHON, "-c", command],
                 stdout=fh,
                 stderr=subprocess.STDOUT,
                 cwd=REPO,
@@ -191,12 +194,14 @@ class Harness(object):
 
     # --- link control (this is what makes the controller see Port-Status)
     def fail_link(self, a, b):
+        t = self.mark("link_down_%s_%s" % (a, b))   # time taken before the command runs
         self.net.configLinkStatus(a, b, "down")
-        return self.mark("link_down_%s_%s" % (a, b))
+        return t
 
     def restore_link(self, a, b):
+        t = self.mark("link_up_%s_%s" % (a, b))
         self.net.configLinkStatus(a, b, "up")
-        return self.mark("link_up_%s_%s" % (a, b))
+        return t
 
     # --- controller state (written by FlowApp every 0.5 s)
     def read_state(self):
