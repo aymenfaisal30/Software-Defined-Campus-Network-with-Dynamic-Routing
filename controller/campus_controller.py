@@ -488,7 +488,10 @@ class CampusController(discovery.Discovery):
                         "timestamp": time.time(),
                         "policy": self.policy,
                         "switches": switches,
-                        "links": self.load_policy.export_utilization(),
+                        "links": [
+                            dict(link, state="up")
+                            for link in self.load_policy.export_utilization()
+                        ],
                         "hosts": dict(self.hosts),
                         "flows": flows,
                         "events": list(self.installer.events),

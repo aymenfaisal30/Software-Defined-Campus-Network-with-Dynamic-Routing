@@ -65,7 +65,7 @@ class Harness(object):
             "import logging; "
             "from os_ken.base import app_manager; "
             "from os_ken import cfg; "
-            "logging.basicConfig(level=logging.INFO); "
+            "logging.basicConfig(level=logging.INFO, format='%(asctime)s.%(msecs)03d %(levelname)s:%(name)s:%(message)s', datefmt='%Y-%m-%d %H:%M:%S'); "
             "cfg.CONF(args=['--ofp-tcp-listen-port', "
             f"'{self.controller_port}', "
             "'--ofp-listen-host', "
