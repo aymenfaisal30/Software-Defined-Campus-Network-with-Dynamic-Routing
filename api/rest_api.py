@@ -7,9 +7,8 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-DATA_FILE = os.environ.get(
-    "SDN_STATE_FILE",
-    "/tmp/sdn_state.json"
+DATA_FILE = os.path.join(
+    os.path.dirname(__file__), "..", "data", "sample", "network_state.json"
 )
 
 
@@ -40,4 +39,4 @@ def flows():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8080)
+    app.run(host="0.0.0.0", port=8080)
