@@ -60,8 +60,9 @@ class Harness(object):
             os.remove(STATE_FILE)
         logfile = open(os.path.join(self.results_dir, "controller.log"), "w")
         self.ctrl = subprocess.Popen(
-            [RYU_MANAGER, os.path.join(REPO, "controller", "flows.py")],
-            stdout=logfile, stderr=subprocess.STDOUT, cwd=REPO)
+            [RYU_MANAGER, os.path.join(REPO, "controller", os.environ.get("CONTROLLER_APP", "campus_controller.py"))],
+            stdout=logfile, stderr=subprocess.STDOUT, cwd=REPO,
+            env=dict(os.environ, PYTHONPATH=REPO))
         time.sleep(3)
         if self.ctrl.poll() is not None:
             raise RuntimeError("controller exited early - see %s/controller.log"
