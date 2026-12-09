@@ -1,0 +1,262 @@
+2026-12-08 23:46:37.479 loading app controller.campus_controller
+2026-12-08 23:46:37.483 loading app os_ken.controller.ofp_handler
+2026-12-08 23:46:37.483 instantiating app controller.campus_controller of CampusController
+2026-12-08 23:46:37.483 Discovery module started
+2026-12-08 23:46:37.484 F3 host tracking enabled
+2026-12-08 23:46:37.484 F6 statistics poller started
+2026-12-08 23:46:37.487 INTEGRATED CONTROLLER STARTED | Policy=hop
+2026-12-08 23:46:37.488 instantiating app os_ken.controller.ofp_handler of OFPHandler
+2026-12-08 23:46:47.238 Switch connected: s6
+2026-12-08 23:46:47.239 Switch connected: s4
+2026-12-08 23:46:47.239 Switch connected: s1
+2026-12-08 23:46:47.239 Switch connected: s3
+2026-12-08 23:46:47.240 Switch connected: s5
+2026-12-08 23:46:47.240 Switch connected: s2
+2026-12-08 23:46:47.510 Link discovered: s6:2 -> s4:4
+2026-12-08 23:46:47.511 Current topology: {'s6': {'s4': 1}, 's4': {}, 's1': {}, 's3': {}, 's5': {}, 's2': {}}
+2026-12-08 23:46:47.511 Link discovered: s4:2 -> s2:3
+2026-12-08 23:46:47.511 Current topology: {'s6': {'s4': 1}, 's4': {'s2': 1}, 's1': {}, 's3': {}, 's5': {}, 's2': {}}
+2026-12-08 23:46:47.512 Link discovered: s6:1 -> s3:4
+2026-12-08 23:46:47.512 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {}, 's3': {}, 's5': {}, 's2': {}}
+2026-12-08 23:46:47.512 Link discovered: s5:1 -> s3:3
+2026-12-08 23:46:47.512 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {}, 's3': {}, 's5': {'s3': 1}, 's2': {}}
+2026-12-08 23:46:47.512 Link discovered: s2:2 -> s3:2
+2026-12-08 23:46:47.512 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {}, 's3': {}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.512 Link discovered: s1:2 -> s3:1
+2026-12-08 23:46:47.512 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {'s3': 1}, 's3': {}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.512 Link discovered: s3:2 -> s2:2
+2026-12-08 23:46:47.512 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {'s3': 1}, 's3': {'s2': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.512 t=1796755607.513 LINK_AVAILABLE link=s3-s2
+2026-12-08 23:46:47.512 Link discovered: s1:1 -> s2:1
+2026-12-08 23:46:47.513 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.513 Link discovered: s4:3 -> s5:2
+2026-12-08 23:46:47.513 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.514 Link discovered: s3:3 -> s5:1
+2026-12-08 23:46:47.514 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1, 's5': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.514 t=1796755607.514 LINK_AVAILABLE link=s3-s5
+2026-12-08 23:46:47.514 Link discovered: s4:1 -> s1:3
+2026-12-08 23:46:47.514 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1, 's5': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.514 Link discovered: s3:1 -> s1:2
+2026-12-08 23:46:47.514 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1}, 's5': {'s3': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.515 t=1796755607.515 LINK_AVAILABLE link=s3-s1
+2026-12-08 23:46:47.515 Link discovered: s5:2 -> s4:3
+2026-12-08 23:46:47.515 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1}}
+2026-12-08 23:46:47.515 t=1796755607.515 LINK_AVAILABLE link=s5-s4
+2026-12-08 23:46:47.515 Link discovered: s2:3 -> s4:2
+2026-12-08 23:46:47.515 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1}, 's1': {'s3': 1, 's2': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1}}
+2026-12-08 23:46:47.515 t=1796755607.516 LINK_AVAILABLE link=s2-s4
+2026-12-08 23:46:47.515 Link discovered: s1:3 -> s4:1
+2026-12-08 23:46:47.515 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1}, 's1': {'s3': 1, 's2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1}}
+2026-12-08 23:46:47.516 t=1796755607.516 LINK_AVAILABLE link=s1-s4
+2026-12-08 23:46:47.516 Link discovered: s4:4 -> s6:2
+2026-12-08 23:46:47.516 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s3': 1, 's2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1}}
+2026-12-08 23:46:47.516 t=1796755607.516 LINK_AVAILABLE link=s4-s6
+2026-12-08 23:46:47.516 Link discovered: s3:4 -> s6:1
+2026-12-08 23:46:47.516 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s3': 1, 's2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1}}
+2026-12-08 23:46:47.516 t=1796755607.517 LINK_AVAILABLE link=s3-s6
+2026-12-08 23:46:47.516 Link discovered: s2:1 -> s1:1
+2026-12-08 23:46:47.516 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s3': 1, 's2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-08 23:46:47.517 t=1796755607.517 LINK_AVAILABLE link=s2-s1
+2026-12-08 23:48:42.917 HOST LEARNED: h1 | IP=10.0.0.1 | MAC=00:00:00:00:00:01 | Switch=s5 | Port=3
+2026-12-08 23:48:42.919 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3)}
+2026-12-08 23:48:42.919 Unknown ARP forwarded to host-facing ports
+2026-12-08 23:48:42.923 HOST LEARNED: srv1 | IP=10.0.0.5 | MAC=00:00:00:00:00:05 | Switch=s1 | Port=4
+2026-12-08 23:48:42.923 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4)}
+2026-12-08 23:48:42.929 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:48:42.930 t=1796755722.930 FLOW_INSTALLED id=1 flow=h1>srv1/1 path=s5-s3-s1
+2026-12-08 23:48:47.987 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-08 23:48:54.983 t=1796755734.983 FLOW_REMOVED id=1 reason=flow_removed from s5
+2026-12-08 23:49:04.064 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:49:04.067 t=1796755744.067 FLOW_INSTALLED id=2 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:49:04.117 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:49:04.119 t=1796755744.119 FLOW_INSTALLED id=3 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:49:14.157 t=1796755754.157 FLOW_REMOVED id=2 reason=flow_removed from s1
+2026-12-08 23:49:47.375 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-08 23:50:04.152 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:50:04.154 t=1796755804.154 FLOW_INSTALLED id=4 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:50:15.734 t=1796755815.734 FLOW_REMOVED id=3 reason=flow_removed from s3
+2026-12-08 23:50:17.253 t=1796755817.253 FLOW_REMOVED id=4 reason=flow_removed from s1
+2026-12-08 23:56:52.829 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:56:52.832 t=1796756212.832 FLOW_INSTALLED id=5 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:56:52.880 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:56:52.883 t=1796756212.883 FLOW_INSTALLED id=6 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:56:57.965 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-08 23:57:03.409 t=1796756223.409 FLOW_REMOVED id=5 reason=flow_removed from s1
+2026-12-08 23:57:43.533 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-08 23:58:28.594 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-08 23:58:52.919 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-08 23:58:52.922 t=1796756332.922 FLOW_INSTALLED id=7 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-08 23:59:05.489 t=1796756345.489 FLOW_REMOVED id=6 reason=flow_removed from s3
+2026-12-08 23:59:07.517 t=1796756347.517 FLOW_REMOVED id=7 reason=flow_removed from s5
+2026-12-08 23:59:14.160 Port operational: s3:1 - awaiting LLDP confirmation
+2026-12-08 23:59:14.161 Port down: s3:1
+2026-12-08 23:59:14.161 LINK DOWN: s1 <-> s3 | Reason: Port-Status event
+2026-12-08 23:59:14.161 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-08 23:59:14.163 t=1796756354.163 LINK_DOWN link=s1-s3 source=Port-Status event
+2026-12-08 23:59:14.163 t=1796756354.163 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+2026-12-08 23:59:14.163 Port operational: s1:2 - awaiting LLDP confirmation
+2026-12-08 23:59:14.163 Port down: s1:2
+2026-12-09 00:01:47.552 Port operational: s1:2 - awaiting LLDP confirmation
+2026-12-09 00:01:47.554 Port operational: s3:1 - awaiting LLDP confirmation
+2026-12-09 00:01:48.153 Link discovered: s3:1 -> s1:2
+2026-12-09 00:01:48.153 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-09 00:01:48.154 Link discovered: s1:2 -> s3:1
+2026-12-09 00:01:48.154 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1, 's3': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-09 00:01:48.154 t=1796756508.154 LINK_AVAILABLE link=s1-s3
+2026-12-09 00:02:54.641 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:02:54.644 t=1796756574.644 FLOW_INSTALLED id=8 flow=h1>srv1/1 path=s5-s3-s1
+2026-12-09 00:02:59.624 Port operational: s1:2 - awaiting LLDP confirmation
+2026-12-09 00:02:59.625 Port down: s1:2
+2026-12-09 00:02:59.625 LINK DOWN: s3 <-> s1 | Reason: Port-Status event
+2026-12-09 00:02:59.625 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-09 00:02:59.625 t=1796756579.626 LINK_DOWN link=s3-s1 source=Port-Status event
+2026-12-09 00:02:59.625 PATH SELECTED | Policy=hop | Path=['s5', 's4', 's1']
+2026-12-09 00:02:59.628 t=1796756579.628 PATH_RECOMPUTED id=8 new=s5-s4-s1
+2026-12-09 00:02:59.629 t=1796756579.630 RULES_INSTALLED id=8 cookie=9
+2026-12-09 00:02:59.632 t=1796756579.632 FLOW_REROUTED id=8 old=s5-s3-s1 new=s5-s4-s1
+2026-12-09 00:02:59.632 t=1796756579.632 RECOVERY_DONE link=s3-s1 flows=1 ms=6
+2026-12-09 00:02:59.632 Port operational: s3:1 - awaiting LLDP confirmation
+2026-12-09 00:02:59.632 Port down: s3:1
+2026-12-09 00:02:59.635 Port down: s1:2
+2026-12-09 00:03:01.999 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:03:02.000 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:03:29.140 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:03:30.687 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:03:56.275 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:03:59.344 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:04:23.920 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:04:25.531 Port down: s3:1
+2026-12-09 00:04:25.542 Port operational: s1:2 - awaiting LLDP confirmation
+2026-12-09 00:04:25.542 Port operational: s3:1 - awaiting LLDP confirmation
+2026-12-09 00:04:26.043 Link discovered: s3:1 -> s1:2
+2026-12-09 00:04:26.043 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-09 00:04:26.044 Link discovered: s1:2 -> s3:1
+2026-12-09 00:04:26.044 Current topology: {'s6': {'s4': 1, 's3': 1}, 's4': {'s2': 1, 's5': 1, 's1': 1, 's6': 1}, 's1': {'s2': 1, 's4': 1, 's3': 1}, 's3': {'s2': 1, 's5': 1, 's6': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s3': 1, 's4': 1, 's1': 1}}
+2026-12-09 00:04:26.044 t=1796756666.045 LINK_AVAILABLE link=s1-s3
+2026-12-09 00:04:39.666 t=1796756679.666 FLOW_REMOVED id=8 reason=flow_removed from s1
+2026-12-09 00:04:44.126 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:04:44.128 t=1796756684.128 FLOW_INSTALLED id=10 flow=h1>srv1/1 path=s5-s3-s1
+2026-12-09 00:04:49.517 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:04:49.519 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:05:12.563 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:05:20.365 t=1796756720.365 FLOW_REMOVED id=10 reason=flow_removed from s1
+2026-12-09 00:10:56.644 HOST LEARNED: h2 | IP=10.0.0.2 | MAC=00:00:00:00:00:02 | Switch=s5 | Port=4
+2026-12-09 00:10:56.646 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4)}
+2026-12-09 00:10:56.648 Unknown ARP forwarded to host-facing ports
+2026-12-09 00:10:56.652 HOST LEARNED: srv2 | IP=10.0.0.6 | MAC=00:00:00:00:00:06 | Switch=s2 | Port=4
+2026-12-09 00:10:56.652 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.6': ('srv2', '00:00:00:00:00:06', 's2', 4)}
+2026-12-09 00:10:56.658 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+2026-12-09 00:10:56.659 t=1796757056.659 FLOW_INSTALLED id=11 flow=h2>srv2/1 path=s5-s3-s2
+2026-12-09 00:11:01.743 PROXY ARP: 10.0.0.6 requested 10.0.0.2
+2026-12-09 00:11:07.721 t=1796757067.721 FLOW_REMOVED id=11 reason=flow_removed from s3
+2026-12-09 00:11:16.443 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+2026-12-09 00:11:16.445 t=1796757076.445 FLOW_INSTALLED id=12 flow=h2>srv2/1 path=s5-s3-s2
+2026-12-09 00:11:28.522 t=1796757088.522 FLOW_REMOVED id=12 reason=flow_removed from s3
+2026-12-09 00:21:22.037 PATH SELECTED | Policy=hop | Path=['s1', 's3', 's5']
+2026-12-09 00:21:22.040 t=1796757682.040 FLOW_INSTALLED id=13 flow=srv1>h1/6 path=s1-s3-s5
+2026-12-09 00:21:27.406 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:21:48.909 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:22:14.720 t=1796757734.720 FLOW_REMOVED id=13 reason=flow_removed from s1
+2026-12-09 00:26:31.581 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:26:31.583 t=1796757991.584 FLOW_INSTALLED id=14 flow=h1>srv1/1 path=s5-s3-s1
+2026-12-09 00:26:36.653 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:26:36.658 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:27:08.909 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:27:25.293 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:27:41.683 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:28:14.448 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:28:14.450 PROXY ARP: 10.0.0.1 requested 10.0.0.5
+2026-12-09 00:28:43.860 t=1796758123.860 FLOW_REMOVED id=14 reason=flow_removed from s1
+2026-12-09 00:46:10.193 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:46:10.198 t=1796759170.199 FLOW_INSTALLED id=15 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-09 00:46:10.245 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:46:10.247 t=1796759170.247 FLOW_INSTALLED id=16 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-09 00:46:15.277 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:46:20.283 t=1796759180.283 FLOW_REMOVED id=15 reason=flow_removed from s3
+2026-12-09 00:46:48.046 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:47:20.813 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:47:53.582 PROXY ARP: 10.0.0.5 requested 10.0.0.1
+2026-12-09 00:48:10.285 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:48:10.288 t=1796759290.289 FLOW_INSTALLED id=17 flow=h1>srv1/6 path=s5-s3-s1
+2026-12-09 00:48:22.363 t=1796759302.362 FLOW_REMOVED id=16 reason=flow_removed from s3
+2026-12-09 00:48:24.455 t=1796759304.455 FLOW_REMOVED id=17 reason=flow_removed from s1
+2026-12-09 00:48:36.626 PROXY ARP: 10.0.0.1 requested 10.0.0.2
+2026-12-09 00:48:36.630 PATH SELECTED | Policy=hop | Path=['s5']
+2026-12-09 00:48:36.631 t=1796759316.631 FLOW_INSTALLED id=18 flow=h1>h2/1 path=s5
+2026-12-09 00:48:36.635 PROXY ARP: 10.0.0.2 requested 10.0.0.1
+2026-12-09 00:48:36.654 Unknown ARP forwarded to host-facing ports
+2026-12-09 00:48:36.659 HOST LEARNED: h3 | IP=10.0.0.3 | MAC=00:00:00:00:00:03 | Switch=s6 | Port=3
+2026-12-09 00:48:36.659 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.6': ('srv2', '00:00:00:00:00:06', 's2', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3)}
+2026-12-09 00:48:36.664 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+2026-12-09 00:48:36.665 t=1796759316.666 FLOW_INSTALLED id=19 flow=h1>h3/1 path=s5-s3-s6
+2026-12-09 00:48:36.691 Unknown ARP forwarded to host-facing ports
+2026-12-09 00:48:36.696 HOST LEARNED: h4 | IP=10.0.0.4 | MAC=00:00:00:00:00:04 | Switch=s6 | Port=4
+2026-12-09 00:48:36.697 Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.6': ('srv2', '00:00:00:00:00:06', 's2', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3), '10.0.0.4': ('h4', '00:00:00:00:00:04', 's6', 4)}
+2026-12-09 00:48:36.701 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+2026-12-09 00:48:36.703 t=1796759316.703 FLOW_INSTALLED id=20 flow=h1>h4/1 path=s5-s3-s6
+2026-12-09 00:48:36.722 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:48:36.724 t=1796759316.724 FLOW_INSTALLED id=21 flow=h1>srv1/1 path=s5-s3-s1
+2026-12-09 00:48:36.743 PROXY ARP: 10.0.0.1 requested 10.0.0.6
+2026-12-09 00:48:36.745 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+2026-12-09 00:48:36.746 t=1796759316.747 FLOW_INSTALLED id=22 flow=h1>srv2/1 path=s5-s3-s2
+2026-12-09 00:48:36.756 PROXY ARP: 10.0.0.6 requested 10.0.0.1
+2026-12-09 00:48:36.783 PROXY ARP: 10.0.0.2 requested 10.0.0.3
+2026-12-09 00:48:36.788 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+2026-12-09 00:48:36.790 t=1796759316.790 FLOW_INSTALLED id=23 flow=h2>h3/1 path=s5-s3-s6
+2026-12-09 00:48:36.801 PROXY ARP: 10.0.0.3 requested 10.0.0.2
+2026-12-09 00:48:36.821 PROXY ARP: 10.0.0.2 requested 10.0.0.4
+2026-12-09 00:48:36.827 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+2026-12-09 00:48:36.828 t=1796759316.829 FLOW_INSTALLED id=24 flow=h2>h4/1 path=s5-s3-s6
+2026-12-09 00:48:36.840 PROXY ARP: 10.0.0.4 requested 10.0.0.2
+2026-12-09 00:48:36.857 PROXY ARP: 10.0.0.2 requested 10.0.0.5
+2026-12-09 00:48:36.860 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+2026-12-09 00:48:36.865 t=1796759316.866 FLOW_INSTALLED id=25 flow=h2>srv1/1 path=s5-s3-s1
+2026-12-09 00:48:36.878 PROXY ARP: 10.0.0.5 requested 10.0.0.2
+2026-12-09 00:48:36.898 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+2026-12-09 00:48:36.900 t=1796759316.900 FLOW_INSTALLED id=26 flow=h2>srv2/1 path=s5-s3-s2
+2026-12-09 00:48:36.958 PROXY ARP: 10.0.0.3 requested 10.0.0.4
+2026-12-09 00:48:36.962 PATH SELECTED | Policy=hop | Path=['s6']
+2026-12-09 00:48:36.962 t=1796759316.963 FLOW_INSTALLED id=27 flow=h3>h4/1 path=s6
+2026-12-09 00:48:36.965 PROXY ARP: 10.0.0.4 requested 10.0.0.3
+2026-12-09 00:48:36.976 PROXY ARP: 10.0.0.3 requested 10.0.0.5
+2026-12-09 00:48:36.980 PATH SELECTED | Policy=hop | Path=['s6', 's3', 's1']
+2026-12-09 00:48:36.981 t=1796759316.982 FLOW_INSTALLED id=28 flow=h3>srv1/1 path=s6-s3-s1
+2026-12-09 00:48:36.993 PROXY ARP: 10.0.0.5 requested 10.0.0.3
+2026-12-09 00:48:37.006 PROXY ARP: 10.0.0.3 requested 10.0.0.6
+2026-12-09 00:48:37.013 PATH SELECTED | Policy=hop | Path=['s6', 's3', 's2']
+2026-12-09 00:48:37.014 t=1796759317.014 FLOW_INSTALLED id=29 flow=h3>srv2/1 path=s6-s3-s2
+2026-12-09 00:48:37.023 PROXY ARP: 10.0.0.6 requested 10.0.0.3
+2026-12-09 00:48:37.079 PROXY ARP: 10.0.0.4 requested 10.0.0.5
+2026-12-09 00:48:37.089 PATH SELECTED | Policy=hop | Path=['s6', 's3', 's1']
+2026-12-09 00:48:37.093 t=1796759317.093 FLOW_INSTALLED id=30 flow=h4>srv1/1 path=s6-s3-s1
+2026-12-09 00:48:37.106 PROXY ARP: 10.0.0.5 requested 10.0.0.4
+2026-12-09 00:48:37.121 PROXY ARP: 10.0.0.4 requested 10.0.0.6
+2026-12-09 00:48:37.124 PATH SELECTED | Policy=hop | Path=['s6', 's3', 's2']
+2026-12-09 00:48:37.125 t=1796759317.125 FLOW_INSTALLED id=31 flow=h4>srv2/1 path=s6-s3-s2
+2026-12-09 00:48:37.136 PROXY ARP: 10.0.0.6 requested 10.0.0.4
+2026-12-09 00:48:37.226 PROXY ARP: 10.0.0.5 requested 10.0.0.6
+2026-12-09 00:48:37.230 PATH SELECTED | Policy=hop | Path=['s1', 's2']
+2026-12-09 00:48:37.233 t=1796759317.234 FLOW_INSTALLED id=32 flow=srv1>srv2/1 path=s1-s2
+2026-12-09 00:48:37.240 PROXY ARP: 10.0.0.6 requested 10.0.0.5
+2026-12-09 00:48:41.718 PROXY ARP: 10.0.0.3 requested 10.0.0.1
+2026-12-09 00:48:42.225 PROXY ARP: 10.0.0.4 requested 10.0.0.1
+2026-12-09 00:48:42.226 PROXY ARP: 10.0.0.6 requested 10.0.0.2
+2026-12-09 00:48:42.227 PROXY ARP: 10.0.0.2 requested 10.0.0.6
+2026-12-09 00:48:47.276 t=1796759327.277 FLOW_REMOVED id=19 reason=flow_removed from s6
+2026-12-09 00:48:47.277 t=1796759327.277 FLOW_REMOVED id=20 reason=flow_removed from s6
+2026-12-09 00:48:47.277 t=1796759327.278 FLOW_REMOVED id=18 reason=flow_removed from s5
+2026-12-09 00:48:47.293 t=1796759327.293 FLOW_REMOVED id=23 reason=flow_removed from s6
+2026-12-09 00:48:47.293 t=1796759327.294 FLOW_REMOVED id=22 reason=flow_removed from s2
+2026-12-09 00:48:47.294 t=1796759327.294 FLOW_REMOVED id=21 reason=flow_removed from s1
+2026-12-09 00:48:47.295 t=1796759327.295 FLOW_REMOVED id=24 reason=flow_removed from s6
+2026-12-09 00:48:47.296 t=1796759327.296 FLOW_REMOVED id=25 reason=flow_removed from s1
+2026-12-09 00:48:47.296 t=1796759327.297 FLOW_REMOVED id=28 reason=flow_removed from s1
+2026-12-09 00:48:47.298 t=1796759327.298 FLOW_REMOVED id=30 reason=flow_removed from s1
+2026-12-09 00:48:47.298 t=1796759327.298 FLOW_REMOVED id=27 reason=flow_removed from s6
+2026-12-09 00:48:47.298 t=1796759327.299 FLOW_REMOVED id=26 reason=flow_removed from s2
+2026-12-09 00:48:47.302 t=1796759327.302 FLOW_REMOVED id=29 reason=flow_removed from s2
+2026-12-09 00:48:47.808 t=1796759327.809 FLOW_REMOVED id=31 reason=flow_removed from s6
+2026-12-09 00:48:47.808 t=1796759327.809 FLOW_REMOVED id=32 reason=flow_removed from s1
+2026-12-09 00:48:47.910 PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+2026-12-09 00:48:47.915 t=1796759327.916 FLOW_INSTALLED id=33 flow=h2>srv2/1 path=s5-s3-s2
+2026-12-09 00:48:59.973 t=1796759339.973 FLOW_REMOVED id=33 reason=flow_removed from s3

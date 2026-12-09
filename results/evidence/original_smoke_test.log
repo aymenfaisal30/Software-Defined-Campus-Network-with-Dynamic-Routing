@@ -1,0 +1,239 @@
+INFO:os_ken.base.app_manager:loading app controller.campus_controller
+INFO:os_ken.base.app_manager:loading app os_ken.controller.ofp_handler
+INFO:os_ken.base.app_manager:instantiating app controller.campus_controller of CampusController
+INFO:CampusController:Discovery module started
+INFO:CampusController:F3 host tracking enabled
+INFO:CampusController:F6 statistics poller started
+INFO:CampusController:INTEGRATED CONTROLLER STARTED | Policy=hop
+INFO:os_ken.base.app_manager:instantiating app os_ken.controller.ofp_handler of OFPHandler
+INFO:CampusController:Switch connected: s1
+INFO:CampusController:Switch connected: s6
+INFO:CampusController:Switch connected: s4
+INFO:CampusController:Switch connected: s3
+INFO:CampusController:Switch connected: s5
+INFO:CampusController:Switch connected: s2
+INFO:CampusController:Link discovered: s2:3 -> s4:2
+INFO:CampusController:Current topology: {'s1': {}, 's6': {}, 's4': {}, 's3': {}, 's5': {}, 's2': {'s4': 1}}
+INFO:CampusController:Link discovered: s3:4 -> s6:1
+INFO:CampusController:Current topology: {'s1': {}, 's6': {}, 's4': {}, 's3': {'s6': 1}, 's5': {}, 's2': {'s4': 1}}
+INFO:CampusController:Link discovered: s2:2 -> s3:2
+INFO:CampusController:Current topology: {'s1': {}, 's6': {}, 's4': {}, 's3': {'s6': 1}, 's5': {}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s5:1 -> s3:3
+INFO:CampusController:Current topology: {'s1': {}, 's6': {}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s6:1 -> s3:4
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488039.017 LINK_AVAILABLE link=s6-s3
+INFO:CampusController:Link discovered: s1:2 -> s3:1
+INFO:CampusController:Current topology: {'s1': {'s3': 1}, 's6': {'s3': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s5:2 -> s4:3
+INFO:CampusController:Current topology: {'s1': {'s3': 1}, 's6': {'s3': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s6:2 -> s4:4
+INFO:CampusController:Current topology: {'s1': {'s3': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s1:3 -> s4:1
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s3:2 -> s2:2
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {}, 's3': {'s6': 1, 's2': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488039.020 LINK_AVAILABLE link=s3-s2
+INFO:CampusController:Link discovered: s1:1 -> s2:1
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {}, 's3': {'s6': 1, 's2': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:Link discovered: s4:2 -> s2:3
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1}, 's3': {'s6': 1, 's2': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488039.020 LINK_AVAILABLE link=s4-s2
+INFO:CampusController:Link discovered: s3:1 -> s1:2
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488039.021 LINK_AVAILABLE link=s3-s1
+INFO:CampusController:Link discovered: s2:1 -> s1:1
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488039.021 LINK_AVAILABLE link=s2-s1
+INFO:CampusController:Link discovered: s4:1 -> s1:3
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488039.021 LINK_AVAILABLE link=s4-s1
+INFO:CampusController:Link discovered: s4:3 -> s5:2
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1, 's5': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488039.022 LINK_AVAILABLE link=s4-s5
+INFO:CampusController:Link discovered: s3:3 -> s5:1
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1, 's5': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488039.022 LINK_AVAILABLE link=s3-s5
+INFO:CampusController:Link discovered: s4:4 -> s6:2
+INFO:CampusController:Current topology: {'s1': {'s3': 1, 's4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1, 's5': 1, 's6': 1}, 's3': {'s6': 1, 's2': 1, 's1': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488039.022 LINK_AVAILABLE link=s4-s6
+INFO:CampusController:HOST LEARNED: h1 | IP=10.0.0.1 | MAC=00:00:00:00:00:01 | Switch=s5 | Port=3
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3)}
+INFO:CampusController:Unknown ARP forwarded to host-facing ports
+INFO:CampusController:HOST LEARNED: h2 | IP=10.0.0.2 | MAC=00:00:00:00:00:02 | Switch=s5 | Port=4
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4)}
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5']
+INFO:CampusController:t=1796488051.240 FLOW_INSTALLED id=1 flow=h1>h2/1 path=s5
+INFO:CampusController:Unknown ARP forwarded to host-facing ports
+INFO:CampusController:HOST LEARNED: h3 | IP=10.0.0.3 | MAC=00:00:00:00:00:03 | Switch=s6 | Port=3
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3)}
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+INFO:CampusController:t=1796488051.253 FLOW_INSTALLED id=2 flow=h1>h3/1 path=s5-s3-s6
+INFO:CampusController:Unknown ARP forwarded to host-facing ports
+INFO:CampusController:HOST LEARNED: h4 | IP=10.0.0.4 | MAC=00:00:00:00:00:04 | Switch=s6 | Port=4
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3), '10.0.0.4': ('h4', '00:00:00:00:00:04', 's6', 4)}
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+INFO:CampusController:t=1796488051.273 FLOW_INSTALLED id=3 flow=h1>h4/1 path=s5-s3-s6
+INFO:CampusController:Unknown ARP forwarded to host-facing ports
+INFO:CampusController:HOST LEARNED: srv1 | IP=10.0.0.5 | MAC=00:00:00:00:00:05 | Switch=s1 | Port=4
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3), '10.0.0.4': ('h4', '00:00:00:00:00:04', 's6', 4), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4)}
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+INFO:CampusController:t=1796488051.293 FLOW_INSTALLED id=4 flow=h1>srv1/1 path=s5-s3-s1
+INFO:CampusController:Unknown ARP forwarded to host-facing ports
+INFO:CampusController:HOST LEARNED: srv2 | IP=10.0.0.6 | MAC=00:00:00:00:00:06 | Switch=s2 | Port=4
+INFO:CampusController:Current hosts: {'10.0.0.1': ('h1', '00:00:00:00:00:01', 's5', 3), '10.0.0.2': ('h2', '00:00:00:00:00:02', 's5', 4), '10.0.0.3': ('h3', '00:00:00:00:00:03', 's6', 3), '10.0.0.4': ('h4', '00:00:00:00:00:04', 's6', 4), '10.0.0.5': ('srv1', '00:00:00:00:00:05', 's1', 4), '10.0.0.6': ('srv2', '00:00:00:00:00:06', 's2', 4)}
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+INFO:CampusController:t=1796488051.313 FLOW_INSTALLED id=5 flow=h1>srv2/1 path=s5-s3-s2
+INFO:CampusController:PROXY ARP: 10.0.0.2 requested 10.0.0.3
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+INFO:CampusController:t=1796488051.335 FLOW_INSTALLED id=6 flow=h2>h3/1 path=s5-s3-s6
+INFO:CampusController:PROXY ARP: 10.0.0.3 requested 10.0.0.2
+INFO:CampusController:PROXY ARP: 10.0.0.2 requested 10.0.0.4
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's6']
+INFO:CampusController:t=1796488051.354 FLOW_INSTALLED id=7 flow=h2>h4/1 path=s5-s3-s6
+INFO:CampusController:PROXY ARP: 10.0.0.4 requested 10.0.0.2
+INFO:CampusController:PROXY ARP: 10.0.0.2 requested 10.0.0.5
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's1']
+INFO:CampusController:t=1796488051.373 FLOW_INSTALLED id=8 flow=h2>srv1/1 path=s5-s3-s1
+INFO:CampusController:PROXY ARP: 10.0.0.5 requested 10.0.0.2
+INFO:CampusController:PROXY ARP: 10.0.0.2 requested 10.0.0.6
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's3', 's2']
+INFO:CampusController:t=1796488051.393 FLOW_INSTALLED id=9 flow=h2>srv2/1 path=s5-s3-s2
+INFO:CampusController:PROXY ARP: 10.0.0.6 requested 10.0.0.2
+INFO:CampusController:PROXY ARP: 10.0.0.3 requested 10.0.0.4
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6']
+INFO:CampusController:t=1796488051.439 FLOW_INSTALLED id=10 flow=h3>h4/1 path=s6
+INFO:CampusController:PROXY ARP: 10.0.0.4 requested 10.0.0.3
+INFO:CampusController:PROXY ARP: 10.0.0.3 requested 10.0.0.5
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's3', 's1']
+INFO:CampusController:t=1796488051.450 FLOW_INSTALLED id=11 flow=h3>srv1/1 path=s6-s3-s1
+INFO:CampusController:PROXY ARP: 10.0.0.5 requested 10.0.0.3
+INFO:CampusController:PROXY ARP: 10.0.0.3 requested 10.0.0.6
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's3', 's2']
+INFO:CampusController:t=1796488051.469 FLOW_INSTALLED id=12 flow=h3>srv2/1 path=s6-s3-s2
+INFO:CampusController:PROXY ARP: 10.0.0.6 requested 10.0.0.3
+INFO:CampusController:PROXY ARP: 10.0.0.4 requested 10.0.0.5
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's3', 's1']
+INFO:CampusController:t=1796488051.520 FLOW_INSTALLED id=13 flow=h4>srv1/1 path=s6-s3-s1
+INFO:CampusController:PROXY ARP: 10.0.0.5 requested 10.0.0.4
+INFO:CampusController:PROXY ARP: 10.0.0.4 requested 10.0.0.6
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's3', 's2']
+INFO:CampusController:t=1796488051.539 FLOW_INSTALLED id=14 flow=h4>srv2/1 path=s6-s3-s2
+INFO:CampusController:PROXY ARP: 10.0.0.6 requested 10.0.0.4
+INFO:CampusController:PROXY ARP: 10.0.0.5 requested 10.0.0.6
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s1', 's2']
+INFO:CampusController:t=1796488051.610 FLOW_INSTALLED id=15 flow=srv1>srv2/1 path=s1-s2
+INFO:CampusController:PROXY ARP: 10.0.0.6 requested 10.0.0.5
+INFO:CampusController:Port operational: s3:1 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s3:1
+INFO:CampusController:LINK DOWN: s1 <-> s3 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {'s4': 1, 's2': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1, 's5': 1, 's6': 1}, 's3': {'s6': 1, 's2': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1, 's1': 1}}
+INFO:CampusController:t=1796488053.109 LINK_DOWN link=s1-s3 source=Port-Status event
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's4', 's1']
+INFO:CampusController:t=1796488053.109 PATH_RECOMPUTED id=4 new=s5-s4-s1
+INFO:CampusController:t=1796488053.110 RULES_INSTALLED id=4 cookie=16
+INFO:CampusController:t=1796488053.110 FLOW_REROUTED id=4 old=s5-s3-s1 new=s5-s4-s1
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s5', 's4', 's1']
+INFO:CampusController:t=1796488053.110 PATH_RECOMPUTED id=8 new=s5-s4-s1
+INFO:CampusController:t=1796488053.110 RULES_INSTALLED id=8 cookie=17
+INFO:CampusController:t=1796488053.111 FLOW_REROUTED id=8 old=s5-s3-s1 new=s5-s4-s1
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's4', 's1']
+INFO:CampusController:t=1796488053.111 PATH_RECOMPUTED id=11 new=s6-s4-s1
+INFO:CampusController:t=1796488053.111 RULES_INSTALLED id=11 cookie=18
+INFO:CampusController:t=1796488053.111 FLOW_REROUTED id=11 old=s6-s3-s1 new=s6-s4-s1
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s6', 's4', 's1']
+INFO:CampusController:t=1796488053.111 PATH_RECOMPUTED id=13 new=s6-s4-s1
+INFO:CampusController:t=1796488053.112 RULES_INSTALLED id=13 cookie=19
+INFO:CampusController:t=1796488053.112 FLOW_REROUTED id=13 old=s6-s3-s1 new=s6-s4-s1
+INFO:CampusController:t=1796488053.112 RECOVERY_DONE link=s1-s3 flows=4 ms=3
+INFO:CampusController:Port operational: s1:2 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s1:2
+INFO:CampusController:Port operational: s1:2 - awaiting LLDP confirmation
+INFO:CampusController:Port operational: s3:1 - awaiting LLDP confirmation
+INFO:CampusController:Port operational: s5:3 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s5:3
+INFO:CampusController:HOST REMOVED: 10.0.0.1
+INFO:CampusController:Port down: s5:4
+INFO:CampusController:HOST REMOVED: 10.0.0.2
+INFO:CampusController:Port operational: s6:3 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s6:3
+INFO:CampusController:HOST REMOVED: 10.0.0.3
+INFO:CampusController:Port operational: s6:4 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s6:4
+INFO:CampusController:HOST REMOVED: 10.0.0.4
+INFO:CampusController:Port down: s1:1
+INFO:CampusController:LINK DOWN: s1 <-> s2 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {'s4': 1}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's1': 1, 's5': 1, 's6': 1}, 's3': {'s6': 1, 's2': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488056.089 LINK_DOWN link=s1-s2 source=Port-Status event
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=['s1', 's4', 's2']
+INFO:CampusController:t=1796488056.089 PATH_RECOMPUTED id=15 new=s1-s4-s2
+INFO:CampusController:t=1796488056.091 RULES_INSTALLED id=15 cookie=20
+INFO:CampusController:t=1796488056.091 FLOW_REROUTED id=15 old=s1-s2 new=s1-s4-s2
+INFO:CampusController:t=1796488056.091 RECOVERY_DONE link=s1-s2 flows=1 ms=1
+INFO:CampusController:Port down: s2:1
+INFO:CampusController:Port down: s1:2
+INFO:CampusController:Port down: s3:1
+INFO:CampusController:Port down: s1:3
+INFO:CampusController:LINK DOWN: s1 <-> s4 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's5': 1, 's6': 1}, 's3': {'s6': 1, 's2': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1, 's3': 1}}
+INFO:CampusController:t=1796488056.132 LINK_DOWN link=s1-s4 source=Port-Status event
+INFO:CampusController:t=1796488056.132 FLOW_REMOVED id=4 reason=host unavailable
+INFO:CampusController:t=1796488056.132 FLOW_REMOVED id=8 reason=host unavailable
+INFO:CampusController:t=1796488056.132 FLOW_REMOVED id=11 reason=host unavailable
+INFO:CampusController:t=1796488056.132 FLOW_REMOVED id=13 reason=host unavailable
+INFO:CampusController:PATH SELECTED | Policy=hop | Path=None
+INFO:CampusController:t=1796488056.132 FLOW_NO_PATH id=15
+INFO:CampusController:t=1796488056.133 FLOW_REMOVED id=15 reason=no path after link failure
+INFO:CampusController:t=1796488056.133 RECOVERY_DONE link=s1-s4 flows=5 ms=1
+INFO:CampusController:Port down: s3:2
+INFO:CampusController:LINK DOWN: s2 <-> s3 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1, 's4': 1}, 's4': {'s2': 1, 's5': 1, 's6': 1}, 's3': {'s6': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {'s4': 1}}
+INFO:CampusController:t=1796488056.134 LINK_DOWN link=s2-s3 source=Port-Status event
+INFO:CampusController:t=1796488056.134 FLOW_REMOVED id=5 reason=host unavailable
+INFO:CampusController:t=1796488056.134 FLOW_REMOVED id=9 reason=host unavailable
+INFO:CampusController:t=1796488056.134 FLOW_REMOVED id=12 reason=host unavailable
+INFO:CampusController:t=1796488056.134 FLOW_REMOVED id=14 reason=host unavailable
+INFO:CampusController:t=1796488056.134 RECOVERY_DONE link=s2-s3 flows=4 ms=0
+INFO:CampusController:Port down: s2:2
+INFO:CampusController:Port down: s2:3
+INFO:CampusController:LINK DOWN: s2 <-> s4 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1, 's4': 1}, 's4': {'s5': 1, 's6': 1}, 's3': {'s6': 1, 's5': 1}, 's5': {'s3': 1, 's4': 1}, 's2': {}}
+INFO:CampusController:t=1796488056.135 LINK_DOWN link=s2-s4 source=Port-Status event
+INFO:CampusController:t=1796488056.135 RECOVERY_DONE link=s2-s4 flows=0 ms=0
+INFO:CampusController:Port down: s4:1
+INFO:CampusController:Port down: s4:2
+INFO:CampusController:Port down: s4:3
+INFO:CampusController:LINK DOWN: s5 <-> s4 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1, 's4': 1}, 's4': {'s6': 1}, 's3': {'s6': 1, 's5': 1}, 's5': {'s3': 1}, 's2': {}}
+INFO:CampusController:t=1796488056.157 LINK_DOWN link=s5-s4 source=Port-Status event
+INFO:CampusController:t=1796488056.157 RECOVERY_DONE link=s5-s4 flows=0 ms=0
+INFO:CampusController:Port down: s3:3
+INFO:CampusController:LINK DOWN: s5 <-> s3 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1, 's4': 1}, 's4': {'s6': 1}, 's3': {'s6': 1}, 's5': {}, 's2': {}}
+INFO:CampusController:t=1796488056.157 LINK_DOWN link=s5-s3 source=Port-Status event
+INFO:CampusController:t=1796488056.158 FLOW_REMOVED id=2 reason=host unavailable
+INFO:CampusController:t=1796488056.158 FLOW_REMOVED id=3 reason=host unavailable
+INFO:CampusController:t=1796488056.158 FLOW_REMOVED id=6 reason=host unavailable
+INFO:CampusController:t=1796488056.158 FLOW_REMOVED id=7 reason=host unavailable
+INFO:CampusController:t=1796488056.158 RECOVERY_DONE link=s5-s3 flows=4 ms=0
+INFO:CampusController:Port down: s5:1
+INFO:CampusController:Port down: s5:2
+INFO:CampusController:Port down: s4:4
+INFO:CampusController:LINK DOWN: s6 <-> s4 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {'s3': 1}, 's4': {}, 's3': {'s6': 1}, 's5': {}, 's2': {}}
+INFO:CampusController:t=1796488056.196 LINK_DOWN link=s6-s4 source=Port-Status event
+INFO:CampusController:t=1796488056.196 RECOVERY_DONE link=s6-s4 flows=0 ms=0
+INFO:CampusController:Port down: s3:4
+INFO:CampusController:LINK DOWN: s3 <-> s6 | Reason: Port-Status event
+INFO:CampusController:Current topology: {'s1': {}, 's6': {}, 's4': {}, 's3': {}, 's5': {}, 's2': {}}
+INFO:CampusController:t=1796488056.197 LINK_DOWN link=s3-s6 source=Port-Status event
+INFO:CampusController:t=1796488056.197 RECOVERY_DONE link=s3-s6 flows=0 ms=0
+INFO:CampusController:Port down: s6:2
+INFO:CampusController:Port down: s6:1
+INFO:CampusController:Port down: s1:4
+INFO:CampusController:HOST REMOVED: 10.0.0.5
+INFO:CampusController:Port operational: s2:4 - awaiting LLDP confirmation
+INFO:CampusController:Port down: s2:4
+INFO:CampusController:HOST REMOVED: 10.0.0.6
+INFO:CampusController:t=1796488056.260 FLOW_REMOVED id=10 reason=flow_removed from s6
+INFO:CampusController:t=1796488056.302 FLOW_REMOVED id=1 reason=flow_removed from s5
