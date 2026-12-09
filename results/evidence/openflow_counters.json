@@ -1,0 +1,6 @@
+{
+  "flow_mod": 36,
+  "flow_removed": 24,
+  "packet_in": 4,
+  "packet_out": 4
+}
