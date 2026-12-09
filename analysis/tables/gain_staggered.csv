@@ -1,0 +1,4 @@
+flows,hop,ecmp,load,load_vs_hop_pct,load_vs_ecmp_pct,ecmp_vs_hop_pct,objective_met
+2,18.68,18.68,18.3,-2.0,-2.1,0.0,False
+4,21.78,27.62,36.99,69.8,34.0,26.8,True
+6,30.29,41.25,40.41,33.4,-2.0,36.2,False
