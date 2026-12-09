@@ -1,0 +1,411 @@
+loading app /home/wajid/Software-Defined-Campus-Network-with-Dynamic-Routing/controller/flows.py
+loading app ryu.controller.ofp_handler
+instantiating app /home/wajid/Software-Defined-Campus-Network-with-Dynamic-Routing/controller/flows.py of FlowApp
+instantiating app ryu.controller.ofp_handler of OFPHandler
+FlowApp: Exception occurred during handler processing. Backtrace from offending handler [_state_change] servicing event [EventOFPStateChange] follows.
+Traceback (most recent call last):
+  File "/home/wajid/ryu-venv/lib/python3.9/site-packages/ryu/base/app_manager.py", line 290, in _event_loop
+    handler(ev)
+  File "/home/wajid/Software-Defined-Campus-Network-with-Dynamic-Routing/controller/flows.py", line 488, in _state_change
+    self.installer.unregister_dp(ev.datapath)
+  File "/home/wajid/Software-Defined-Campus-Network-with-Dynamic-Routing/controller/flows.py", line 190, in unregister_dp
+    if self.dps.get("s%d" % dp.id) is dp:
+TypeError: %d format: a number is required, not NoneType
+t=1796788186.083 FLOW_INSTALLED id=1 flow=h1>h2/1 path=s5
+t=1796788186.111 FLOW_INSTALLED id=2 flow=h1>h3/1 path=s5-s3-s6
+t=1796788186.149 FLOW_INSTALLED id=3 flow=h1>h4/1 path=s5-s3-s6
+t=1796788186.182 FLOW_INSTALLED id=4 flow=h1>srv1/1 path=s5-s3-s1
+t=1796788186.220 FLOW_INSTALLED id=5 flow=h1>srv2/1 path=s5-s3-s2
+t=1796788186.267 FLOW_INSTALLED id=6 flow=h2>h3/1 path=s5-s3-s6
+t=1796788186.307 FLOW_INSTALLED id=7 flow=h2>h4/1 path=s5-s3-s6
+t=1796788186.348 FLOW_INSTALLED id=8 flow=h2>srv1/1 path=s5-s3-s1
+t=1796788186.393 FLOW_INSTALLED id=9 flow=h2>srv2/1 path=s5-s3-s2
+t=1796788186.466 FLOW_INSTALLED id=10 flow=h3>h4/1 path=s6
+t=1796788186.493 FLOW_INSTALLED id=11 flow=h3>srv1/1 path=s6-s3-s1
+t=1796788186.533 FLOW_INSTALLED id=12 flow=h3>srv2/1 path=s6-s3-s2
+t=1796788186.646 FLOW_INSTALLED id=13 flow=h4>srv1/1 path=s6-s3-s1
+t=1796788186.685 FLOW_INSTALLED id=14 flow=h4>srv2/1 path=s6-s3-s2
+t=1796788186.792 FLOW_INSTALLED id=15 flow=srv1>srv2/1 path=s1-s2
+t=1796788187.940 FLOW_INSTALLED id=16 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788188.017 FLOW_INSTALLED id=17 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788188.021 FLOW_INSTALLED id=18 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788196.600 FLOW_REMOVED id=2 reason=flow_removed from s6
+t=1796788196.678 FLOW_REMOVED id=1 reason=flow_removed from s5
+t=1796788196.704 FLOW_REMOVED id=6 reason=flow_removed from s5
+t=1796788196.705 FLOW_REMOVED id=3 reason=flow_removed from s6
+t=1796788196.737 FLOW_REMOVED id=7 reason=flow_removed from s5
+t=1796788196.751 FLOW_REMOVED id=10 reason=flow_removed from s6
+t=1796788196.855 FLOW_REMOVED id=4 reason=flow_removed from s1
+t=1796788196.856 FLOW_REMOVED id=8 reason=flow_removed from s1
+t=1796788196.876 FLOW_REMOVED id=11 reason=flow_removed from s1
+t=1796788196.876 FLOW_REMOVED id=13 reason=flow_removed from s1
+t=1796788197.010 FLOW_REMOVED id=5 reason=flow_removed from s5
+t=1796788197.021 FLOW_REMOVED id=9 reason=flow_removed from s5
+t=1796788197.022 FLOW_REMOVED id=12 reason=flow_removed from s6
+t=1796788197.026 FLOW_REMOVED id=14 reason=flow_removed from s2
+t=1796788197.026 FLOW_REMOVED id=15 reason=flow_removed from s2
+t=1796788198.004 PORT_STATUS sw=s3 port=1 down=False
+t=1796788198.004 PORT_STATUS sw=s3 port=1 down=True
+t=1796788198.004 LINK_DOWN link=s3-s1 source=port-status
+t=1796788198.004 PATH_RECOMPUTED id=16 new=s5-s4-s1
+t=1796788198.054 RULES_INSTALLED id=16 cookie=19
+t=1796788198.056 FLOW_REROUTED id=16 old=s5-s3-s1 new=s5-s4-s1
+t=1796788198.056 PATH_RECOMPUTED id=17 new=s5-s4-s1
+t=1796788198.057 RULES_INSTALLED id=17 cookie=20
+t=1796788198.058 FLOW_REROUTED id=17 old=s5-s3-s1 new=s5-s4-s1
+t=1796788198.058 PATH_RECOMPUTED id=18 new=s5-s4-s1
+t=1796788198.059 RULES_INSTALLED id=18 cookie=21
+t=1796788198.062 FLOW_REROUTED id=18 old=s5-s3-s1 new=s5-s4-s1
+t=1796788198.062 RECOVERY_DONE link=s3-s1 flows=3 ms=57
+t=1796788198.062 PORT_STATUS sw=s1 port=2 down=False
+t=1796788198.062 LINK_UP link=s1-s3 source=port-status
+t=1796788198.062 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788198.062 PORT_STATUS sw=s1 port=2 down=True
+t=1796788198.062 LINK_DOWN link=s1-s3 source=port-status
+t=1796788198.062 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788198.069 PORT_STATUS sw=s1 port=2 down=True
+t=1796788198.108 FLOW_REMOVED id=16 reason=flow_removed from s1
+t=1796788198.112 FLOW_REMOVED id=17 reason=flow_removed from s1
+t=1796788198.153 FLOW_INSTALLED id=22 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788207.997 PORT_STATUS sw=s3 port=1 down=True
+t=1796788208.150 PORT_STATUS sw=s1 port=2 down=False
+t=1796788208.150 LINK_UP link=s1-s3 source=port-status
+t=1796788208.150 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788208.156 PORT_STATUS sw=s3 port=1 down=False
+t=1796788208.586 FLOW_REMOVED id=22 reason=flow_removed from s1
+t=1796788208.623 FLOW_INSTALLED id=23 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788218.069 FLOW_INSTALLED id=24 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788219.099 FLOW_REMOVED id=23 reason=flow_removed from s3
+t=1796788224.096 FLOW_INSTALLED id=25 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788224.156 FLOW_INSTALLED id=26 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788224.186 FLOW_INSTALLED id=27 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788228.251 FLOW_REMOVED id=24 reason=flow_removed from s1
+t=1796788228.265 FLOW_REMOVED id=18 reason=flow_removed from s5
+t=1796788234.121 PORT_STATUS sw=s3 port=1 down=False
+t=1796788234.122 PORT_STATUS sw=s3 port=1 down=True
+t=1796788234.127 LINK_DOWN link=s3-s1 source=port-status
+t=1796788234.127 PATH_RECOMPUTED id=25 new=s5-s4-s1
+t=1796788234.178 RULES_INSTALLED id=25 cookie=28
+t=1796788234.178 FLOW_REROUTED id=25 old=s5-s3-s1 new=s5-s4-s1
+t=1796788234.178 PATH_RECOMPUTED id=26 new=s5-s4-s1
+t=1796788234.179 RULES_INSTALLED id=26 cookie=29
+t=1796788234.183 FLOW_REROUTED id=26 old=s5-s3-s1 new=s5-s4-s1
+t=1796788234.183 PATH_RECOMPUTED id=27 new=s5-s4-s1
+t=1796788234.184 RULES_INSTALLED id=27 cookie=30
+t=1796788234.185 FLOW_REROUTED id=27 old=s5-s3-s1 new=s5-s4-s1
+t=1796788234.185 RECOVERY_DONE link=s3-s1 flows=3 ms=57
+t=1796788234.185 PORT_STATUS sw=s1 port=2 down=False
+t=1796788234.185 LINK_UP link=s1-s3 source=port-status
+t=1796788234.185 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788234.185 PORT_STATUS sw=s1 port=2 down=True
+t=1796788234.185 LINK_DOWN link=s1-s3 source=port-status
+t=1796788234.185 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788234.197 PORT_STATUS sw=s1 port=2 down=True
+t=1796788234.217 FLOW_REMOVED id=26 reason=flow_removed from s1
+t=1796788234.239 FLOW_INSTALLED id=31 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788234.247 FLOW_REMOVED id=25 reason=flow_removed from s1
+t=1796788244.179 PORT_STATUS sw=s3 port=1 down=False
+t=1796788244.179 LINK_UP link=s3-s1 source=port-status
+t=1796788244.228 LINK_RESTORED link=s3-s1 flows_kept=2 note=existing flows keep their current paths
+t=1796788244.274 PORT_STATUS sw=s1 port=2 down=False
+t=1796788244.660 FLOW_REMOVED id=31 reason=flow_removed from s1
+t=1796788244.691 FLOW_INSTALLED id=32 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788254.249 FLOW_INSTALLED id=33 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788254.801 FLOW_REMOVED id=32 reason=flow_removed from s1
+t=1796788260.256 FLOW_INSTALLED id=34 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788260.317 FLOW_INSTALLED id=35 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788260.344 FLOW_INSTALLED id=36 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788264.489 FLOW_REMOVED id=33 reason=flow_removed from s1
+t=1796788264.497 FLOW_REMOVED id=27 reason=flow_removed from s5
+t=1796788270.296 PORT_STATUS sw=s3 port=1 down=False
+t=1796788270.296 PORT_STATUS sw=s3 port=1 down=True
+t=1796788270.296 LINK_DOWN link=s3-s1 source=port-status
+t=1796788270.297 PATH_RECOMPUTED id=34 new=s5-s4-s1
+t=1796788270.299 RULES_INSTALLED id=34 cookie=37
+t=1796788270.303 FLOW_REROUTED id=34 old=s5-s3-s1 new=s5-s4-s1
+t=1796788270.303 PATH_RECOMPUTED id=35 new=s5-s4-s1
+t=1796788270.303 RULES_INSTALLED id=35 cookie=38
+t=1796788270.353 FLOW_REROUTED id=35 old=s5-s3-s1 new=s5-s4-s1
+t=1796788270.353 PATH_RECOMPUTED id=36 new=s5-s4-s1
+t=1796788270.355 RULES_INSTALLED id=36 cookie=39
+t=1796788270.358 FLOW_REROUTED id=36 old=s5-s3-s1 new=s5-s4-s1
+t=1796788270.358 RECOVERY_DONE link=s3-s1 flows=3 ms=61
+t=1796788270.358 PORT_STATUS sw=s1 port=2 down=False
+t=1796788270.358 LINK_UP link=s1-s3 source=port-status
+t=1796788270.359 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788270.360 PORT_STATUS sw=s1 port=2 down=True
+t=1796788270.360 LINK_DOWN link=s1-s3 source=port-status
+t=1796788270.360 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788270.369 PORT_STATUS sw=s1 port=2 down=True
+t=1796788270.378 FLOW_REMOVED id=35 reason=flow_removed from s5
+t=1796788270.392 FLOW_INSTALLED id=40 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788270.407 FLOW_REMOVED id=34 reason=flow_removed from s1
+t=1796788280.282 PORT_STATUS sw=s3 port=1 down=True
+t=1796788280.361 PORT_STATUS sw=s3 port=1 down=False
+t=1796788280.371 LINK_UP link=s3-s1 source=port-status
+t=1796788280.371 LINK_RESTORED link=s3-s1 flows_kept=2 note=existing flows keep their current paths
+t=1796788280.387 PORT_STATUS sw=s1 port=2 down=False
+t=1796788280.862 FLOW_REMOVED id=40 reason=flow_removed from s1
+t=1796788280.890 FLOW_INSTALLED id=41 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788290.396 FLOW_INSTALLED id=42 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788290.936 FLOW_REMOVED id=41 reason=flow_removed from s3
+t=1796788296.408 FLOW_INSTALLED id=43 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788296.462 FLOW_INSTALLED id=44 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788296.482 FLOW_INSTALLED id=45 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788300.540 FLOW_REMOVED id=42 reason=flow_removed from s1
+t=1796788300.549 FLOW_REMOVED id=36 reason=flow_removed from s4
+t=1796788306.425 PORT_STATUS sw=s3 port=1 down=False
+t=1796788306.425 PORT_STATUS sw=s3 port=1 down=True
+t=1796788306.425 LINK_DOWN link=s3-s1 source=port-status
+t=1796788306.425 PATH_RECOMPUTED id=43 new=s5-s4-s1
+t=1796788306.446 RULES_INSTALLED id=43 cookie=46
+t=1796788306.446 FLOW_REROUTED id=43 old=s5-s3-s1 new=s5-s4-s1
+t=1796788306.447 PATH_RECOMPUTED id=44 new=s5-s4-s1
+t=1796788306.450 RULES_INSTALLED id=44 cookie=47
+t=1796788306.451 FLOW_REROUTED id=44 old=s5-s3-s1 new=s5-s4-s1
+t=1796788306.495 PATH_RECOMPUTED id=45 new=s5-s4-s1
+t=1796788306.496 RULES_INSTALLED id=45 cookie=48
+t=1796788306.498 FLOW_REROUTED id=45 old=s5-s3-s1 new=s5-s4-s1
+t=1796788306.499 RECOVERY_DONE link=s3-s1 flows=3 ms=73
+t=1796788306.499 PORT_STATUS sw=s1 port=2 down=False
+t=1796788306.499 LINK_UP link=s1-s3 source=port-status
+t=1796788306.499 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788306.499 PORT_STATUS sw=s1 port=2 down=True
+t=1796788306.499 LINK_DOWN link=s1-s3 source=port-status
+t=1796788306.499 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788306.511 PORT_STATUS sw=s1 port=2 down=True
+t=1796788306.530 FLOW_REMOVED id=43 reason=flow_removed from s1
+t=1796788306.533 FLOW_REMOVED id=44 reason=flow_removed from s1
+t=1796788306.552 FLOW_INSTALLED id=49 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788316.444 PORT_STATUS sw=s3 port=1 down=True
+t=1796788316.554 PORT_STATUS sw=s3 port=1 down=False
+t=1796788316.600 LINK_UP link=s3-s1 source=port-status
+t=1796788316.600 LINK_RESTORED link=s3-s1 flows_kept=2 note=existing flows keep their current paths
+t=1796788316.601 PORT_STATUS sw=s1 port=2 down=False
+t=1796788316.999 FLOW_REMOVED id=49 reason=flow_removed from s1
+t=1796788317.040 FLOW_INSTALLED id=50 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788326.538 FLOW_INSTALLED id=51 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788327.103 FLOW_REMOVED id=50 reason=flow_removed from s3
+t=1796788332.515 FLOW_INSTALLED id=52 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788332.572 FLOW_INSTALLED id=53 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788332.595 FLOW_INSTALLED id=54 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788336.637 FLOW_REMOVED id=45 reason=flow_removed from s4
+t=1796788336.661 FLOW_REMOVED id=51 reason=flow_removed from s3
+t=1796788342.513 PORT_STATUS sw=s3 port=1 down=False
+t=1796788342.515 PORT_STATUS sw=s3 port=1 down=True
+t=1796788342.515 LINK_DOWN link=s3-s1 source=port-status
+t=1796788342.515 PATH_RECOMPUTED id=52 new=s5-s4-s1
+t=1796788342.532 RULES_INSTALLED id=52 cookie=55
+t=1796788342.532 FLOW_REROUTED id=52 old=s5-s3-s1 new=s5-s4-s1
+t=1796788342.533 PATH_RECOMPUTED id=53 new=s5-s4-s1
+t=1796788342.543 RULES_INSTALLED id=53 cookie=56
+t=1796788342.543 FLOW_REROUTED id=53 old=s5-s3-s1 new=s5-s4-s1
+t=1796788342.543 PATH_RECOMPUTED id=54 new=s5-s4-s1
+t=1796788342.544 RULES_INSTALLED id=54 cookie=57
+t=1796788342.585 FLOW_REROUTED id=54 old=s5-s3-s1 new=s5-s4-s1
+t=1796788342.593 RECOVERY_DONE link=s3-s1 flows=3 ms=77
+t=1796788342.594 PORT_STATUS sw=s1 port=2 down=False
+t=1796788342.594 LINK_UP link=s1-s3 source=port-status
+t=1796788342.594 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788342.594 PORT_STATUS sw=s1 port=2 down=True
+t=1796788342.594 LINK_DOWN link=s1-s3 source=port-status
+t=1796788342.594 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788342.613 PORT_STATUS sw=s1 port=2 down=True
+t=1796788343.234 FLOW_REMOVED id=52 reason=flow_removed from s1
+t=1796788352.597 PORT_STATUS sw=s1 port=2 down=False
+t=1796788352.605 LINK_UP link=s1-s3 source=port-status
+t=1796788352.614 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788352.615 PORT_STATUS sw=s3 port=1 down=False
+t=1796788353.087 FLOW_REMOVED id=53 reason=flow_removed from s1
+t=1796788353.130 FLOW_INSTALLED id=58 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788362.656 FLOW_INSTALLED id=59 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788363.229 FLOW_REMOVED id=58 reason=flow_removed from s1
+t=1796788368.698 FLOW_INSTALLED id=60 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788368.766 FLOW_INSTALLED id=61 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788368.789 FLOW_INSTALLED id=62 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788372.853 FLOW_REMOVED id=59 reason=flow_removed from s1
+t=1796788372.899 FLOW_REMOVED id=54 reason=flow_removed from s4
+t=1796788378.766 PORT_STATUS sw=s3 port=1 down=False
+t=1796788378.766 PORT_STATUS sw=s3 port=1 down=True
+t=1796788378.766 LINK_DOWN link=s3-s1 source=port-status
+t=1796788378.767 PATH_RECOMPUTED id=60 new=s5-s4-s1
+t=1796788378.786 RULES_INSTALLED id=60 cookie=63
+t=1796788378.807 FLOW_REROUTED id=60 old=s5-s3-s1 new=s5-s4-s1
+t=1796788378.807 PATH_RECOMPUTED id=61 new=s5-s4-s1
+t=1796788378.809 RULES_INSTALLED id=61 cookie=64
+t=1796788378.854 FLOW_REROUTED id=61 old=s5-s3-s1 new=s5-s4-s1
+t=1796788378.854 PATH_RECOMPUTED id=62 new=s5-s4-s1
+t=1796788378.855 RULES_INSTALLED id=62 cookie=65
+t=1796788378.867 FLOW_REROUTED id=62 old=s5-s3-s1 new=s5-s4-s1
+t=1796788378.867 RECOVERY_DONE link=s3-s1 flows=3 ms=100
+t=1796788378.867 PORT_STATUS sw=s1 port=2 down=False
+t=1796788378.867 LINK_UP link=s1-s3 source=port-status
+t=1796788378.869 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788378.869 PORT_STATUS sw=s1 port=2 down=True
+t=1796788378.869 LINK_DOWN link=s1-s3 source=port-status
+t=1796788378.869 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788378.873 PORT_STATUS sw=s1 port=2 down=True
+t=1796788378.904 FLOW_REMOVED id=61 reason=flow_removed from s5
+t=1796788378.904 FLOW_REMOVED id=60 reason=flow_removed from s5
+t=1796788378.931 FLOW_INSTALLED id=66 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788388.741 PORT_STATUS sw=s3 port=1 down=True
+t=1796788388.856 PORT_STATUS sw=s3 port=1 down=False
+t=1796788388.857 LINK_UP link=s3-s1 source=port-status
+t=1796788388.869 LINK_RESTORED link=s3-s1 flows_kept=2 note=existing flows keep their current paths
+t=1796788388.870 PORT_STATUS sw=s1 port=2 down=False
+t=1796788389.375 FLOW_REMOVED id=66 reason=flow_removed from s1
+t=1796788389.429 FLOW_INSTALLED id=67 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788398.835 FLOW_INSTALLED id=68 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788399.885 FLOW_REMOVED id=67 reason=flow_removed from s1
+t=1796788404.875 FLOW_INSTALLED id=69 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788404.966 FLOW_INSTALLED id=70 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788404.983 FLOW_INSTALLED id=71 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788409.039 FLOW_REMOVED id=68 reason=flow_removed from s1
+t=1796788409.045 FLOW_REMOVED id=62 reason=flow_removed from s5
+t=1796788414.879 PORT_STATUS sw=s3 port=1 down=False
+t=1796788414.887 PORT_STATUS sw=s3 port=1 down=True
+t=1796788414.894 LINK_DOWN link=s3-s1 source=port-status
+t=1796788414.899 PATH_RECOMPUTED id=69 new=s5-s4-s1
+t=1796788414.954 RULES_INSTALLED id=69 cookie=72
+t=1796788414.962 FLOW_REROUTED id=69 old=s5-s3-s1 new=s5-s4-s1
+t=1796788414.963 PATH_RECOMPUTED id=70 new=s5-s4-s1
+t=1796788414.964 RULES_INSTALLED id=70 cookie=73
+t=1796788414.965 FLOW_REROUTED id=70 old=s5-s3-s1 new=s5-s4-s1
+t=1796788414.965 PATH_RECOMPUTED id=71 new=s5-s4-s1
+t=1796788414.966 RULES_INSTALLED id=71 cookie=74
+t=1796788414.967 FLOW_REROUTED id=71 old=s5-s3-s1 new=s5-s4-s1
+t=1796788414.967 RECOVERY_DONE link=s3-s1 flows=3 ms=72
+t=1796788414.967 PORT_STATUS sw=s1 port=2 down=False
+t=1796788414.967 LINK_UP link=s1-s3 source=port-status
+t=1796788414.967 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788414.967 PORT_STATUS sw=s1 port=2 down=True
+t=1796788414.967 LINK_DOWN link=s1-s3 source=port-status
+t=1796788414.967 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788414.978 PORT_STATUS sw=s1 port=2 down=True
+t=1796788414.998 FLOW_REMOVED id=70 reason=flow_removed from s1
+t=1796788415.010 FLOW_INSTALLED id=75 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788415.045 FLOW_REMOVED id=69 reason=flow_removed from s5
+t=1796788424.894 PORT_STATUS sw=s3 port=1 down=True
+t=1796788425.069 PORT_STATUS sw=s1 port=2 down=False
+t=1796788425.069 LINK_UP link=s1-s3 source=port-status
+t=1796788425.069 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788425.086 PORT_STATUS sw=s3 port=1 down=False
+t=1796788425.453 FLOW_REMOVED id=75 reason=flow_removed from s1
+t=1796788425.483 FLOW_INSTALLED id=76 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788435.041 FLOW_INSTALLED id=77 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788435.589 FLOW_REMOVED id=76 reason=flow_removed from s1
+t=1796788441.023 FLOW_INSTALLED id=78 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788441.094 FLOW_INSTALLED id=79 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788441.108 FLOW_INSTALLED id=80 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788445.183 FLOW_REMOVED id=71 reason=flow_removed from s5
+t=1796788445.189 FLOW_REMOVED id=77 reason=flow_removed from s1
+t=1796788451.061 PORT_STATUS sw=s3 port=1 down=False
+t=1796788451.062 PORT_STATUS sw=s3 port=1 down=True
+t=1796788451.071 LINK_DOWN link=s3-s1 source=port-status
+t=1796788451.072 PATH_RECOMPUTED id=78 new=s5-s4-s1
+t=1796788451.151 RULES_INSTALLED id=78 cookie=81
+t=1796788451.153 FLOW_REROUTED id=78 old=s5-s3-s1 new=s5-s4-s1
+t=1796788451.154 PATH_RECOMPUTED id=79 new=s5-s4-s1
+t=1796788451.155 RULES_INSTALLED id=79 cookie=82
+t=1796788451.156 FLOW_REROUTED id=79 old=s5-s3-s1 new=s5-s4-s1
+t=1796788451.156 PATH_RECOMPUTED id=80 new=s5-s4-s1
+t=1796788451.157 RULES_INSTALLED id=80 cookie=83
+t=1796788451.158 FLOW_REROUTED id=80 old=s5-s3-s1 new=s5-s4-s1
+t=1796788451.158 RECOVERY_DONE link=s3-s1 flows=3 ms=86
+t=1796788451.158 PORT_STATUS sw=s1 port=2 down=False
+t=1796788451.158 LINK_UP link=s1-s3 source=port-status
+t=1796788451.158 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788451.158 PORT_STATUS sw=s1 port=2 down=True
+t=1796788451.158 LINK_DOWN link=s1-s3 source=port-status
+t=1796788451.158 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788451.167 PORT_STATUS sw=s1 port=2 down=True
+t=1796788451.179 FLOW_REMOVED id=78 reason=flow_removed from s1
+t=1796788451.183 FLOW_REMOVED id=79 reason=flow_removed from s5
+t=1796788451.192 FLOW_INSTALLED id=84 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788461.191 PORT_STATUS sw=s1 port=2 down=False
+t=1796788461.192 LINK_UP link=s1-s3 source=port-status
+t=1796788461.192 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788461.192 PORT_STATUS sw=s3 port=1 down=True
+t=1796788461.192 LINK_DOWN link=s3-s1 source=port-status
+t=1796788461.192 RECOVERY_DONE link=s3-s1 flows=0 ms=0
+t=1796788461.196 PORT_STATUS sw=s3 port=1 down=False
+t=1796788461.196 LINK_UP link=s3-s1 source=port-status
+t=1796788461.196 LINK_RESTORED link=s3-s1 flows_kept=2 note=existing flows keep their current paths
+t=1796788461.635 FLOW_REMOVED id=84 reason=flow_removed from s1
+t=1796788461.690 FLOW_INSTALLED id=85 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788471.227 FLOW_INSTALLED id=86 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788471.880 FLOW_REMOVED id=85 reason=flow_removed from s5
+t=1796788477.219 FLOW_INSTALLED id=87 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788477.277 FLOW_INSTALLED id=88 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788477.293 FLOW_INSTALLED id=89 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788481.353 FLOW_REMOVED id=80 reason=flow_removed from s4
+t=1796788481.423 FLOW_REMOVED id=86 reason=flow_removed from s5
+t=1796788487.251 PORT_STATUS sw=s3 port=1 down=False
+t=1796788487.261 PORT_STATUS sw=s3 port=1 down=True
+t=1796788487.261 LINK_DOWN link=s3-s1 source=port-status
+t=1796788487.261 PATH_RECOMPUTED id=87 new=s5-s4-s1
+t=1796788487.280 RULES_INSTALLED id=87 cookie=90
+t=1796788487.280 FLOW_REROUTED id=87 old=s5-s3-s1 new=s5-s4-s1
+t=1796788487.286 PATH_RECOMPUTED id=88 new=s5-s4-s1
+t=1796788487.287 RULES_INSTALLED id=88 cookie=91
+t=1796788487.288 FLOW_REROUTED id=88 old=s5-s3-s1 new=s5-s4-s1
+t=1796788487.288 PATH_RECOMPUTED id=89 new=s5-s4-s1
+t=1796788487.289 RULES_INSTALLED id=89 cookie=92
+t=1796788487.323 FLOW_REROUTED id=89 old=s5-s3-s1 new=s5-s4-s1
+t=1796788487.323 RECOVERY_DONE link=s3-s1 flows=3 ms=62
+t=1796788487.323 PORT_STATUS sw=s1 port=2 down=False
+t=1796788487.323 LINK_UP link=s1-s3 source=port-status
+t=1796788487.323 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788487.323 PORT_STATUS sw=s1 port=2 down=True
+t=1796788487.338 LINK_DOWN link=s1-s3 source=port-status
+t=1796788487.338 RECOVERY_DONE link=s1-s3 flows=0 ms=14
+t=1796788487.352 PORT_STATUS sw=s1 port=2 down=True
+t=1796788487.363 FLOW_REMOVED id=87 reason=flow_removed from s1
+t=1796788497.278 PORT_STATUS sw=s3 port=1 down=True
+t=1796788497.438 PORT_STATUS sw=s1 port=2 down=False
+t=1796788497.440 LINK_UP link=s1-s3 source=port-status
+t=1796788497.441 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788497.441 PORT_STATUS sw=s3 port=1 down=False
+t=1796788497.499 FLOW_REMOVED id=88 reason=flow_removed from s5
+t=1796788497.607 FLOW_INSTALLED id=93 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788507.350 FLOW_INSTALLED id=94 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788507.919 FLOW_REMOVED id=93 reason=flow_removed from s5
+t=1796788513.416 FLOW_INSTALLED id=95 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788513.473 FLOW_INSTALLED id=96 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788513.491 FLOW_INSTALLED id=97 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788517.623 FLOW_REMOVED id=89 reason=flow_removed from s5
+t=1796788517.628 FLOW_REMOVED id=94 reason=flow_removed from s5
+t=1796788523.471 PORT_STATUS sw=s3 port=1 down=False
+t=1796788523.471 PORT_STATUS sw=s3 port=1 down=True
+t=1796788523.471 LINK_DOWN link=s3-s1 source=port-status
+t=1796788523.471 PATH_RECOMPUTED id=95 new=s5-s4-s1
+t=1796788523.483 RULES_INSTALLED id=95 cookie=98
+t=1796788523.483 FLOW_REROUTED id=95 old=s5-s3-s1 new=s5-s4-s1
+t=1796788523.483 PATH_RECOMPUTED id=96 new=s5-s4-s1
+t=1796788523.484 RULES_INSTALLED id=96 cookie=99
+t=1796788523.526 FLOW_REROUTED id=96 old=s5-s3-s1 new=s5-s4-s1
+t=1796788523.554 PATH_RECOMPUTED id=97 new=s5-s4-s1
+t=1796788523.555 RULES_INSTALLED id=97 cookie=100
+t=1796788523.567 FLOW_REROUTED id=97 old=s5-s3-s1 new=s5-s4-s1
+t=1796788523.567 RECOVERY_DONE link=s3-s1 flows=3 ms=95
+t=1796788523.567 PORT_STATUS sw=s1 port=2 down=False
+t=1796788523.567 LINK_UP link=s1-s3 source=port-status
+t=1796788523.567 LINK_RESTORED link=s1-s3 flows_kept=3 note=existing flows keep their current paths
+t=1796788523.567 PORT_STATUS sw=s1 port=2 down=True
+t=1796788523.567 LINK_DOWN link=s1-s3 source=port-status
+t=1796788523.579 RECOVERY_DONE link=s1-s3 flows=0 ms=0
+t=1796788523.584 PORT_STATUS sw=s1 port=2 down=True
+t=1796788523.643 FLOW_REMOVED id=95 reason=flow_removed from s1
+t=1796788523.645 FLOW_REMOVED id=96 reason=flow_removed from s1
+t=1796788523.673 FLOW_INSTALLED id=101 flow=h1>srv1/17 path=s5-s4-s1
+t=1796788533.620 PORT_STATUS sw=s3 port=1 down=True
+t=1796788533.854 PORT_STATUS sw=s1 port=2 down=False
+t=1796788533.855 LINK_UP link=s1-s3 source=port-status
+t=1796788533.874 LINK_RESTORED link=s1-s3 flows_kept=2 note=existing flows keep their current paths
+t=1796788533.875 PORT_STATUS sw=s3 port=1 down=False
+t=1796788534.002 FLOW_REMOVED id=101 reason=flow_removed from s4
+t=1796788534.168 FLOW_INSTALLED id=102 flow=h1>srv1/17 path=s5-s3-s1
+t=1796788543.555 FLOW_INSTALLED id=103 flow=h1>srv1/6 path=s5-s3-s1
+t=1796788544.600 FLOW_REMOVED id=102 reason=flow_removed from s1
+t=1796788552.838 FLOW_REMOVED id=97 reason=flow_removed from s1
+t=1796788552.907 FLOW_REMOVED id=103 reason=flow_removed from s1
