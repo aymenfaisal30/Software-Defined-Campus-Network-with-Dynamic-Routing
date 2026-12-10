@@ -55,7 +55,7 @@ def read_probe(path):
 def probe_flow(h, sport):
     hits = [f for f in h.flows()
             if f["src_host"] == CLIENT and f["dst_host"] == SERVER
-            and f.get("proto") == 17 and f.get("sport") == sport]
+            and f.get("proto") == 17 and f.get("src_port", f.get("sport")) == sport]
     return hits[-1] if hits else None
 
 

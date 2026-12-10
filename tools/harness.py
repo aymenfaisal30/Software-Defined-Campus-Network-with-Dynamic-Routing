@@ -53,47 +53,20 @@ class Harness(object):
         self.start_network()
 
     def start_controller(self):
-
+        if not os.path.exists(RYU_MANAGER):
+            raise SystemExit("ryu-manager not found at %s (set RYU_MANAGER=...)"
+                             % RYU_MANAGER)
         if os.path.exists(STATE_FILE):
             os.remove(STATE_FILE)
-
-        env = os.environ.copy()
-        env["ROUTING_POLICY"] = self.policy
-        env["SDN_STATE_FILE"] = STATE_FILE
-
-        command = (
-            "import logging; "
-            "from os_ken.base import app_manager; "
-            "from os_ken import cfg; "
-            "logging.basicConfig(level=logging.INFO, format='%(asctime)s.%(msecs)03d %(levelname)s:%(name)s:%(message)s', datefmt='%Y-%m-%d %H:%M:%S'); "
-            "cfg.CONF(args=['--ofp-tcp-listen-port', "
-            f"'{self.controller_port}', "
-            "'--ofp-listen-host', "
-            f"'{self.controller_ip}']); "
-            "app_manager.AppManager.run_apps("
-            "['controller.campus_controller', "
-            "'os_ken.controller.ofp_handler'])"
-        )
-
-        logfile = os.path.join(
-            self.results_dir, "controller.log"
-        )
-
-        with open(logfile, "w") as fh:
-            self.ctrl = subprocess.Popen(
-                [sys.executable, "-c", command],
-                stdout=fh,
-                stderr=subprocess.STDOUT,
-                cwd=REPO,
-                env=env
-            )
-
+        logfile = open(os.path.join(self.results_dir, "controller.log"), "w")
+        self.ctrl = subprocess.Popen(
+            [RYU_MANAGER, os.path.join(REPO, "controller", os.environ.get("CONTROLLER_APP", "campus_controller.py"))],
+            stdout=logfile, stderr=subprocess.STDOUT, cwd=REPO,
+            env=dict(os.environ, PYTHONPATH=REPO))
         time.sleep(3)
-
         if self.ctrl.poll() is not None:
-            raise RuntimeError(
-                "Controller failed. Check " + logfile
-            )
+            raise RuntimeError("controller exited early - see %s/controller.log"
+                               % self.results_dir)
 
     def start_network(self):
         import campus_topo as ct
@@ -124,7 +97,6 @@ class Harness(object):
         deadline = time.time() + 30
         while time.time() < deadline:
             if all(s.connected() for s in self.net.switches):
-                time.sleep(8)
                 return
             time.sleep(0.5)
         raise RuntimeError("switches did not connect to the controller in 30 s")
