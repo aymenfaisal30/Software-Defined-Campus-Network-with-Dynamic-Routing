@@ -22,6 +22,10 @@ POLICIES = ["hop", "ecmp", "load"]
 LABEL = {"hop": "Hop-count", "ecmp": "ECMP", "load": "Load-aware"}
 LINK_RATE_MBPS = 10      # link speed used in the emulation (confirm in topology script)
 GOAL_PCT = 50            # objective: load-aware >= +50% over hop-count
+RESULTS = os.path.join(HERE, "..", "results")
+FAIL_AT, RESTORE_AT = 10, 20     # seconds: T3 link failure / restoration
+RECOVERY_LIMIT_MS = 1000         # objective: recovery under 1 second
+PROBE_RATE = 100                 # probe packets per second
 
 
 def read(name):
@@ -229,6 +233,116 @@ def fairness():
     save_fig(fig, "fairness.png")
 
 
+# ---------------------------------------------------------------- T3
+def t3_policies():
+    return [p for p in POLICIES
+            if os.path.exists(os.path.join(RESULTS, p, "recovery.csv"))]
+
+
+def t3_load(pol):
+    folder = os.path.join(RESULTS, pol)
+    det = os.path.join(folder, "t3_details.csv")
+    if os.path.exists(det):
+        return pd.read_csv(det)
+    return pd.read_csv(os.path.join(folder, "recovery.csv"))
+
+
+def t3_recovery():
+    pols = t3_policies()
+    if not pols:
+        print("[skip] T3: no results/<policy>/recovery.csv found")
+        return
+    rows = []
+    for pol in pols:
+        d = t3_load(pol)
+        r = d["recovery_ms"]
+        rows.append({"policy": pol, "reps": len(d),
+                     "mean_ms": round(r.mean()), "median_ms": round(r.median()),
+                     "std_ms": round(r.std()), "min_ms": round(r.min()),
+                     "max_ms": round(r.max()),
+                     "under_1s": int((r < RECOVERY_LIMIT_MS).sum()),
+                     "mean_lost_packets": round(d["lost"].mean(), 1) if "lost" in d else None})
+    table = pd.DataFrame(rows)
+    print("\n=== T3: recovery time after link failure (ms) ===")
+    print(table.to_string(index=False))
+    save_table(table, "t3_recovery_summary.csv")
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+    n = len(pols)
+    w = 0.8 / n
+    for i, pol in enumerate(pols):
+        d = t3_load(pol)
+        x = d["rep"].values + (i - (n - 1) / 2) * w
+        axes[0].bar(x, d["recovery_ms"], w, label=LABEL[pol])
+        if "lost" in d:
+            axes[1].bar(x, d["lost"], w, label=LABEL[pol])
+    axes[0].axhline(RECOVERY_LIMIT_MS, color="red", linestyle="--", label="1 s target")
+    axes[0].set_xlabel("Repetition")
+    axes[0].set_ylabel("Recovery time (ms)")
+    axes[0].set_title("Recovery time per repetition")
+    axes[0].legend()
+    axes[1].set_xlabel("Repetition")
+    axes[1].set_ylabel("Lost probe packets (of 3000)")
+    axes[1].set_title("Packet loss per repetition")
+    save_fig(fig, "t3_recovery.png")
+
+
+def t3_timeseries():
+    pols = [p for p in t3_policies()
+            if os.path.exists(os.path.join(RESULTS, p, "timeseries.csv"))]
+    if not pols:
+        return
+    fig, ax = plt.subplots(figsize=(8, 4))
+    for pol in pols:
+        ts = pd.read_csv(os.path.join(RESULTS, pol, "timeseries.csv"))
+        smooth = ts["throughput_mbps"].rolling(2, min_periods=1).mean()
+        ax.plot(ts["time_s"], ts["throughput_mbps"], alpha=0.25)
+        ax.plot(ts["time_s"], smooth, label=f"{LABEL[pol]} (1 s average)")
+    ax.axvline(FAIL_AT, color="red", linestyle="--", label="link fails")
+    ax.axvline(RESTORE_AT, color="green", linestyle="--", label="link restored")
+    ax.set_xlabel("Time (s)")
+    ax.set_ylabel("TCP throughput (Mbps)")
+    ax.set_title("T3: TCP throughput during a link failure (one repetition)")
+    ax.legend()
+    save_fig(fig, "t3_timeseries.png")
+
+
+def t3_probe_timeline(pol, rep, name):
+    path = os.path.join(RESULTS, pol, f"probe_rep{rep}.csv")
+    if not os.path.exists(path):
+        return
+    p = pd.read_csv(path).sort_values("seq")
+    t0 = p["send_ts"].iloc[0]
+    sent = (p["send_ts"] - t0).values
+    delay_ms = ((p["recv_ts"] - p["send_ts"]) * 1000).values
+    got = set(p["seq"])
+    lost = [s for s in range(int(p["seq"].max()) + 1) if s not in got]
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.plot(sent, delay_ms, ".", markersize=2, label="delivered packets")
+    if lost:
+        ax.plot([s / PROBE_RATE for s in lost], [0] * len(lost), "|", color="red",
+                markersize=12, label=f"lost packets ({len(lost)})")
+    ax.axvline(FAIL_AT, color="red", linestyle="--", alpha=0.5)
+    ax.axvline(RESTORE_AT, color="green", linestyle="--", alpha=0.5)
+    ax.set_xlabel("Time the probe was sent (s)")
+    ax.set_ylabel("Delay of delivered packets (ms)")
+    ax.set_title(f"T3 probe, {LABEL[pol]}, repetition {rep}")
+    ax.legend()
+    save_fig(fig, name)
+
+
+def t3_probe_plots():
+    pols = t3_policies()
+    if not pols:
+        return
+    d = t3_load(pols[0])
+    typical = int(d.loc[(d["recovery_ms"] - d["recovery_ms"].median()).abs().idxmin(), "rep"])
+    worst = int(d.loc[d["recovery_ms"].idxmax(), "rep"])
+    t3_probe_timeline(pols[0], typical, "t3_probe_typical.png")
+    if worst != typical:
+        t3_probe_timeline(pols[0], worst, "t3_probe_worst.png")
+
+
 if __name__ == "__main__":
     t1_summary()
     throughput_staggered()
@@ -237,4 +351,7 @@ if __name__ == "__main__":
     path_choices()
     rtt_plot()
     fairness()
+    t3_recovery()
+    t3_timeseries()
+    t3_probe_plots()
     print("\nDone. Figures: analysis/figures   Tables: analysis/tables")
