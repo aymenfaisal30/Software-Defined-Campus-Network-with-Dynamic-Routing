@@ -335,20 +335,6 @@ This experiment evaluates the controller's ability to recover from link failures
 
 ---
 
-## Known Limitations
-
-The following limitations remain in the current implementation:
-
-1. **T4 – Class-Based Routing:** This task was optional and was not implemented.
-2. **T3 for ECMP and Load-Aware:** Experiments are still running. The available T3 results in `results/hop/` were measured using the standalone Ryu controller, whereas T1 and T2 used the integrated OS-Ken controller.
-3. **LLDP Discovery Issue:** During one T3 repetition on the merged controller, every link timed out on LLDP. The discovery mechanism is still being investigated.
-4. **Unexplained Recovery Time:** One T3 repetition recorded a recovery time of 2135 ms.
-5. **OpenFlow Capture:** The OpenFlow capture in `results/evidence/` does not contain Flow-Mod messages. Therefore, its counts are partial and are reported separately from the controller's own counters.
-6. **Controller Counters:** The controller recorded 36 Flow-Mod and 24 Flow-Removed messages.
-7. **F9 Live Testing:** The CLI viewer has been tested using a file in the controller's format, but live testing on Ubuntu is still pending.
-
----
-
 ## Result File Formats
 
 The analysis scripts use the following CSV files and columns.
@@ -372,29 +358,6 @@ The analysis scripts use the following CSV files and columns.
 - `hop`
 - `ecmp`
 - `load`
-
-These names must be used exactly as written when working with experiment results.
-
----
-
-## Git Workflow
-
-All team members must follow the same Git workflow to maintain a clean and organized repository.
-
-1. Never work directly on the `main` branch.
-2. Create a separate branch for each task.
-3. Use the naming convention `yourname/task-name`.
-4. Run `git pull` before starting new work.
-5. Commit changes to the relevant task branch.
-6. Merge changes into `main` through a Pull Request.
-
-**Example branch names:**
-
-```text
-aymen/path-calculation
-minahil/host-tracking
-wajid/failure-recovery
-```
 
 ---
 
