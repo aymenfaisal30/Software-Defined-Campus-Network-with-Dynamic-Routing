@@ -161,7 +161,7 @@ def run_rep(h, rep):
 
 def main():
     ap = argparse.ArgumentParser(description="T3 failure and recovery")
-    ap.add_argument("--policy", choices=["hop", "load"], default="hop")
+    ap.add_argument("--policy", choices=["hop", "ecmp", "load"], default="hop")
     ap.add_argument("--reps", type=int, default=10)
     args = ap.parse_args()
     if os.geteuid() != 0:
