@@ -67,6 +67,7 @@ def main():
               ("%.2f s" % dt if a1 else "NOT within 20 s"))
         time.sleep(2)
 
+        t_before_restore = time.time()
         t_restore = h.restore_link(*link)
 
         def available():
@@ -88,7 +89,7 @@ def main():
         b = tcp_flows(h, 5202)
         show("B = new flow after restore", b)
 
-        reroutes = [e for e in h.controller_events(t_restore - 0.5)
+        reroutes = [e for e in h.controller_events(t_before_restore)
                     if e["event"] == "FLOW_REROUTED"]
         p1 = {f["id"]: f["path"] for f in (a1 or [])}
         p2 = {f["id"]: f["path"] for f in a2}
