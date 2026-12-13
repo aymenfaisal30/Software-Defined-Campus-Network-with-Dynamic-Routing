@@ -32,6 +32,9 @@ def _user_home():
 
 RYU_MANAGER = os.environ.get(
     "RYU_MANAGER", os.path.join(_user_home(), "ryu-venv", "bin", "ryu-manager"))
+# Python that has os_ken installed (the venv), used to start the controller
+RYU_PYTHON = os.environ.get(
+    "RYU_PYTHON", os.path.join(os.path.dirname(RYU_MANAGER), "python"))
 
 
 class Harness(object):
@@ -53,20 +56,47 @@ class Harness(object):
         self.start_network()
 
     def start_controller(self):
-        if not os.path.exists(RYU_MANAGER):
-            raise SystemExit("ryu-manager not found at %s (set RYU_MANAGER=...)"
-                             % RYU_MANAGER)
+
         if os.path.exists(STATE_FILE):
             os.remove(STATE_FILE)
-        logfile = open(os.path.join(self.results_dir, "controller.log"), "w")
-        self.ctrl = subprocess.Popen(
-            [RYU_MANAGER, os.path.join(REPO, "controller", os.environ.get("CONTROLLER_APP", "campus_controller.py"))],
-            stdout=logfile, stderr=subprocess.STDOUT, cwd=REPO,
-            env=dict(os.environ, PYTHONPATH=REPO))
+
+        env = os.environ.copy()
+        env["ROUTING_POLICY"] = self.policy
+        env["SDN_STATE_FILE"] = STATE_FILE
+
+        command = (
+            "import logging; "
+            "from os_ken.base import app_manager; "
+            "from os_ken import cfg; "
+            "logging.basicConfig(level=logging.INFO); "
+            "cfg.CONF(args=['--ofp-tcp-listen-port', "
+            f"'{self.controller_port}', "
+            "'--ofp-listen-host', "
+            f"'{self.controller_ip}']); "
+            "app_manager.AppManager.run_apps("
+            "['controller.campus_controller', "
+            "'os_ken.controller.ofp_handler'])"
+        )
+
+        logfile = os.path.join(
+            self.results_dir, "controller.log"
+        )
+
+        with open(logfile, "w") as fh:
+            self.ctrl = subprocess.Popen(
+                [RYU_PYTHON, "-c", command],
+                stdout=fh,
+                stderr=subprocess.STDOUT,
+                cwd=REPO,
+                env=env
+            )
+
         time.sleep(3)
+
         if self.ctrl.poll() is not None:
-            raise RuntimeError("controller exited early - see %s/controller.log"
-                               % self.results_dir)
+            raise RuntimeError(
+                "Controller failed. Check " + logfile
+            )
 
     def start_network(self):
         import campus_topo as ct
@@ -97,6 +127,7 @@ class Harness(object):
         deadline = time.time() + 30
         while time.time() < deadline:
             if all(s.connected() for s in self.net.switches):
+                time.sleep(8)
                 return
             time.sleep(0.5)
         raise RuntimeError("switches did not connect to the controller in 30 s")
@@ -163,12 +194,14 @@ class Harness(object):
 
     # --- link control (this is what makes the controller see Port-Status)
     def fail_link(self, a, b):
+        t = self.mark("link_down_%s_%s" % (a, b))   # time taken before the command runs
         self.net.configLinkStatus(a, b, "down")
-        return self.mark("link_down_%s_%s" % (a, b))
+        return t
 
     def restore_link(self, a, b):
+        t = self.mark("link_up_%s_%s" % (a, b))
         self.net.configLinkStatus(a, b, "up")
-        return self.mark("link_up_%s_%s" % (a, b))
+        return t
 
     # --- controller state (written by FlowApp every 0.5 s)
     def read_state(self):

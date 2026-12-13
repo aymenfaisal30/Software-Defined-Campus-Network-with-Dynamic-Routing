@@ -24,7 +24,7 @@ class Discovery(app_manager.OSKenApp):
     OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
 
     PROBE_INTERVAL = 2
-    LINK_TIMEOUT = 6
+    LINK_TIMEOUT = 15
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

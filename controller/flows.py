@@ -184,7 +184,7 @@ class FlowInstaller(object):
         self.dps["s%d" % dp.id] = dp
 
     def unregister_dp(self, dp):
-        if self.dps.get("s%d" % dp.id) is dp:
+        if dp.id is not None and self.dps.get("s%d" % dp.id) is dp:
             del self.dps["s%d" % dp.id]
 
     # --- OpenFlow message builders
@@ -326,6 +326,20 @@ class FlowInstaller(object):
         flow = self.by_cookie.get(msg.cookie)
         if flow is None:               # already cleaned up by an earlier message
             return
+        if msg.reason == msg.datapath.ofproto.OFPRR_DELETE:
+            return                     # our own delete (reroute / cleanup)
+        # A flow has a forward and a reverse rule. One-way traffic (UDP probe)
+        # never uses the reverse rule, so its expiry must not kill the flow:
+        # remove the flow only when BOTH directions have expired.
+        direction = "fwd" if msg.match.get("ipv4_src") == flow.key[0] else "rev"
+        expired = getattr(flow, "expired", None)
+        if expired is None:
+            expired = flow.expired = set()
+        expired.add(direction)
+        self.log("RULE_EXPIRED", id=flow.id, sw=msg.datapath.id,
+                 direction=direction, reason=msg.reason)
+        if len(expired) < 2:
+            return                     # other direction still in use: keep the flow
         self.remove_flow(flow, "flow_removed from s%d" % msg.datapath.id)
 
     def remove_flow(self, flow, reason):
@@ -424,6 +438,7 @@ class FlowInstaller(object):
 
         self.by_cookie.pop(old_cookie, None)
         flow.cookie, flow.path = new_cookie, path
+        flow.expired = set()           # new rules: expiry tracking starts fresh
         flow.fwd_out, flow.rev_out = fwd_out, rev_out
         self.by_cookie[new_cookie] = flow
 
