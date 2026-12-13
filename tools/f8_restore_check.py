@@ -71,7 +71,7 @@ def main():
         t_restore = h.restore_link(*link)
 
         def available():
-            return next((e for e in h.controller_events(t_restore - 0.5)
+            return next((e for e in h.controller_events(t_before_restore)
                          if e["event"] == "LINK_AVAILABLE"
                          and set(e.get("link", "").split("-")) == set(link)), None)
 
